@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubbish Reactor v1.1 — Complete Gameplay Concept (Modes, 6-Shift Campaign, Mechanics &amp; Loop)</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --bg-soft: #121a24;
+      --card: #17212f;
+      --card-hi: #1f2c3f;
+      --border: #29384d;
+      --text: #ecf2f9;
+      --muted: #98abc4;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.13);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --red: #fb7185;
+      --red-soft: rgba(251, 113, 133, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.14);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(880px 460px at 88% -8%, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(750px 440px at 10% 8%, rgba(245, 158, 11, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 23, 0.9);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .ver-badge {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #06131c;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: 0.16s ease;
+    }
+
+    .nav-links a:hover { color: var(--text); background: var(--card); }
+
+    .nav-links a.back-link {
+      border: 1px solid var(--border);
+      color: var(--amber);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 34px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(23, 33, 47, 0.96), rgba(15, 22, 32, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 18px,
+        rgba(34, 211, 238, 0.025) 18px,
+        rgba(34, 211, 238, 0.025) 36px
+      );
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid rgba(34, 211, 238, 0.32);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.03rem;
+      max-width: 850px;
+      margin-bottom: 22px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-box {
+      background: rgba(11, 16, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+
+    .stat-k { font-size: 0.73rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .stat-v { font-size: 1.08rem; font-weight: 800; margin-top: 2px; }
+
+    /* Sections */
+    section { margin-top: 52px; scroll-margin-top: 76px; }
+
+    h2 {
+      font-size: 1.52rem;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sec-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      font-size: 0.88rem;
+      font-weight: 800;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 20px;
+      max-width: 860px;
+    }
+
+    /* Callout */
+    .answer-box {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.11), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+
+    .answer-box h3 { color: var(--green); font-size: 1.15rem; margin-bottom: 8px; }
+    .answer-box p { color: var(--text); font-size: 0.95rem; }
+
+    /* Loop Flow Diagram */
+    .loop-diagram {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .loop-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .flow-row { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+
+    .flow-step {
+      flex: 1 1 160px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .flow-step-num { font-size: 0.72rem; font-weight: 900; color: var(--cyan); text-transform: uppercase; margin-bottom: 4px; }
+    .flow-step-title { font-weight: 800; font-size: 0.94rem; margin-bottom: 4px; }
+    .flow-step-desc { font-size: 0.83rem; color: var(--muted); }
+
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--amber);
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    @media (max-width: 780px) { .flow-arrow { display: none; } }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 16px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover { border-color: #3d5270; transform: translateY(-2px); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.91rem; }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .card li strong { color: var(--text); }
+
+    .card-green { border-top: 3px solid var(--green); }
+    .card-amber { border-top: 3px solid var(--amber); }
+    .card-cyan { border-top: 3px solid var(--cyan); }
+    .card-red { border-top: 3px solid var(--red); }
+    .card-purple { border-top: 3px solid var(--purple); }
+
+    /* Mode Showcase Cards */
+    .mode-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .mode-card:hover { transform: translateY(-3px); border-color: #42597a; }
+    .mc-green { border-top: 4px solid var(--green); }
+    .mc-red { border-top: 4px solid var(--red); }
+    .mc-purple { border-top: 4px solid var(--purple); }
+    .mc-amber { border-top: 4px solid var(--amber); }
+
+    .mode-title { font-size: 1.18rem; font-weight: 800; }
+    .mode-sub { font-size: 0.87rem; color: var(--muted); }
+
+    .mini-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.83rem;
+    }
+
+    .mini-specs div span { display: block; color: var(--muted); font-size: 0.71rem; text-transform: uppercase; font-weight: 700; }
+    .mini-specs div strong { color: var(--text); }
+
+    .loop-strip {
+      background: rgba(11, 16, 23, 0.7);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
+    .loop-strip strong { color: var(--cyan); font-size: 0.74rem; text-transform: uppercase; display: block; margin-bottom: 3px; }
+
+    .mode-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.89rem;
+    }
+
+    .mode-card li strong { color: var(--text); }
+
+    /* Tags */
+    .tag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.55px;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .tag-amber { background: var(--amber-soft); color: var(--amber); }
+    .tag-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .tag-green { background: var(--green-soft); color: var(--green); }
+    .tag-red { background: var(--red-soft); color: var(--red); }
+    .tag-purple { background: var(--purple-soft); color: var(--purple); }
+    .tag-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* 6-Shift Campaign Explorer */
+    .campaign-shell {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .shift-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .shift-btn {
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--muted);
+      transition: 0.16s ease;
+    }
+
+    .shift-btn:hover { background: var(--card-hi); color: var(--text); }
+
+    .shift-btn.active {
+      background: linear-gradient(145deg, rgba(52, 211, 153, 0.16), rgba(34, 211, 238, 0.1));
+      border-color: var(--green);
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
+    }
+
+    .shift-num { font-size: 0.71rem; font-weight: 900; text-transform: uppercase; color: var(--amber); margin-bottom: 2px; }
+    .shift-name { font-weight: 800; font-size: 0.91rem; color: var(--text); line-height: 1.25; }
+    .shift-time { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+    .shift-detail { display: none; }
+    .shift-detail.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-banner {
+      padding-bottom: 15px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .detail-banner h3 { font-size: 1.32rem; margin-bottom: 4px; }
+    .detail-mood { color: var(--amber); font-size: 0.89rem; font-weight: 700; }
+
+    .detail-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .detail-card h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--cyan); margin-bottom: 8px; }
+    .detail-card p, .detail-card li { color: var(--muted); font-size: 0.89rem; }
+    .detail-card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .detail-card li strong { color: var(--text); }
+
+    .arc-track {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .arc-track h3 { font-size: 0.98rem; margin-bottom: 10px; color: var(--green); }
+    .arc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+
+    .arc-node {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .arc-node strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .arc-node span { color: var(--muted); }
+
+    /* Filters */
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .mech-filter {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      transition: 0.16s ease;
+    }
+
+    .mech-filter:hover { background: var(--card-hi); color: var(--text); }
+    .mech-filter.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: rgba(11, 16, 23, 0.85);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.84em;
+      color: var(--cyan);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+
+    th, td {
+      text-align: left;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.89rem;
+      vertical-align: top;
+    }
+
+    th {
+      background: #121a24;
+      color: var(--cyan);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    td { color: var(--muted); }
+    td strong { color: var(--text); }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media print {
+      body { background: #fff; color: #111; }
+      .topbar, .shift-selector, .filters { display: none !important; }
+      .shift-detail { display: block !important; margin-bottom: 20px; page-break-inside: avoid; }
+      .card, .mode-card, .hero, .campaign-shell, .table-wrap, .loop-diagram { background: #fff; border: 1px solid #ccc; box-shadow: none; }
+      p, li, td { color: #333 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="ver-badge">v1.1 ALL-IN-ONE</span>
+        <span>Rubbish Reactor — Gameplay Concept</span>
+      </div>
+      <div class="nav-links">
+        <a href="animation.html" class="back-link" style="background:rgba(245,158,11,0.16); border-color:#f59e0b; color:#fbbf24;">▶ Watch Motion Show</a>
+        <a href="#loop">Game Loop</a>
+        <a href="#modes">4 Game Modes</a>
+        <a href="#campaign">6-Shift Campaign</a>
+        <a href="#mechanics">Mechanics</a>
+        <a href="#hazards">Hazards</a>
+        <a href="#guardrails">Quest Safety</a>
+        <a href="../1.0/index.html" class="back-link">← v1.0 Review</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Updated Gameplay Concept v1.1 • Single-File Blueprint</div>
+        <h1>Rubbish Reactor: Game Loop, 4 Game Modes, 6-Shift Campaign &amp; Mechanics</h1>
+        <p class="hero-sub">
+          Complete gameplay specification for <strong>Team QUANTA</strong> (Meta Quest + Unity XR + Blender + GAMA).
+          Built around <strong>one shared VR Core Loop</strong> powering <strong>4 distinct Game Modes</strong> and an expanded
+          <strong>35–45 minute Main Campaign</strong> set in a Phnom Penh waste-sorting yard.
+          <a href="animation.html" style="display:inline-block; margin-top:12px; padding:9px 18px; border-radius:999px; background:linear-gradient(135deg,#fbbf24,#f59e0b); color:#111; font-weight:900; text-decoration:none; font-size:0.9rem;">▶ Watch All 4 Mode Animated Videos (4:50)</a>
+        </p>
+        <div class="stats-bar">
+          <div class="stat-box">
+            <div class="stat-k">Main Campaign Length</div>
+            <div class="stat-v" style="color:var(--green);">35–45 min (6 Shifts)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">VR Session Comfort</div>
+            <div class="stat-v" style="color:var(--cyan);">5–7 min / Shift</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">Total Game Modes</div>
+            <div class="stat-v" style="color:var(--amber);">4 Distinct Modes</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-k">3D Yard Scenes Needed</div>
+            <div class="stat-v" style="color:var(--purple);">1 Scene (4 Moods)</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. GAME LOOP ARCHITECTURE -->
+    <section id="loop">
+      <h2><span class="sec-num">1</span> Game Loop Architecture (Shared Core + Mode Outer Loops)</h2>
+
+      <div class="answer-box">
+        <h3>Should the Game Loop Be Different by Game Mode? → Hybrid Design!</h3>
+        <p>
+          Keep <strong>ONE Shared 5-Step Core Micro-Loop</strong> identical across every mode so first-time Quest players only learn controls once
+          and your 5-person team reuses 100% of its Unity XR prefabs and GAMA scripts. Then vary the <strong>Outer Loop</strong>
+          (progression, timer, failure rules, weather twists, and classroom hooks) so each mode feels completely different to play!
+        </p>
+      </div>
+
+      <div class="loop-diagram">
+        <div class="loop-label">
+          <span style="color:var(--cyan);">Layer 1 — Shared Core Micro-Loop (Same in All 4 Modes • ~15–45s per cycle)</span>
+          <span style="color:var(--muted);">Controls: Grab, Point, Pull &amp; Turn Only</span>
+        </div>
+        <div class="flow-row">
+          <div class="flow-step">
+            <div class="flow-step-num">Step 1</div>
+            <div class="flow-step-title">Scan &amp; Inspect</div>
+            <div class="flow-step-desc">Use eyes, IR Thermal Scanner, Acoustic Sniffer, or snap open disguised boxes.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 2</div>
+            <div class="flow-step-title">Diagnose / Predict</div>
+            <div class="flow-step-desc">Identify the hazard, lock chamber prediction, balance scale, or pick a micro-tool.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 3</div>
+            <div class="flow-step-title">Act &amp; Intervene</div>
+            <div class="flow-step-desc">Use Insulated Tongs, sort into safe bins, plug hoses, or stop the GAMA reaction.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 4</div>
+            <div class="flow-step-title">Immediate Feedback</div>
+            <div class="flow-step-desc">Stylized reaction, layered haptics, Bong Sophea voice line, GAMA temp/particle shift.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="flow-step-num">Step 5</div>
+            <div class="flow-step-title">Reward &amp; Reinforce</div>
+            <div class="flow-step-desc">Yard Upgrade, Countermeasure Card, Incident Counter +1, Safety Streak, or Rank.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE 4 GAME MODES EXPLAINED -->
+    <section id="modes">
+      <h2><span class="sec-num">2</span> The 4 Game Modes Explained</h2>
+      <p class="section-desc">
+        Each mode wraps the same Core Micro-Loop in a different Outer Loop tailored to a specific audience—solo story players, contest judges, classrooms, or high-score chasers.
+      </p>
+
+      <div class="grid-2" style="margin-bottom:22px;">
+        <!-- Mode 1 -->
+        <article class="mode-card mc-green">
+          <div>
+            <div class="tag-row"><span class="tag tag-green">Main Mode</span><span class="tag tag-cyan">MVP + Full Arc</span></div>
+            <div class="mode-title">1. Main Campaign — "6 Shifts to Safe Yard"</div>
+            <div class="mode-sub">Extended story-driven chemistry &amp; hazmat adventure</div>
+          </div>
+          <div class="mini-specs">
+            <div><span>Total Length</span><strong>35–45 mins (6 Shifts)</strong></div>
+            <div><span>Pacing</span><strong>Self-paced (Climax in S6)</strong></div>
+            <div><span>Fail Rule</span><strong>Safe instant rewind</strong></div>
+            <div><span>Best For</span><strong>Full playthrough &amp; deep learning</strong></div>
+          </div>
+          <div class="loop-strip">
+            <strong>Outer Loop</strong>
+            Bong Sophea Briefing → Lab / Decoder / GAMA Dome → Yard Triage &amp; Weather Twist → Install Yard Upgrade → Unlock Next Shift
+          </div>
+          <ul>
+            <li><strong>Longer, Richer Story:</strong> Transforms the yard from cluttered morning chaos into a Ministry-certified safe facility over 6 shifts.</li>
+            <li><strong>Zero Extra 3D Maps:</strong> Reuses 1 yard scene with 4 lighting &amp; audio moods (Morning → Midday → Monsoon Rain → 38°C Dry-Season Climax).</li>
+          </ul>
+        </article>
+
+        <!-- Mode 2 -->
+        <article class="mode-card mc-red">
+          <div>
+            <div class="tag-row"><span class="tag tag-red">High Tension</span><span class="tag tag-amber">GAMA Showcase</span></div>
+            <div class="mode-title">2. Crisis Mode — "Dry-Season Yard Rescue"</div>
+            <div class="mode-sub">Standalone 60–90s GAMA heat-spread survival puzzle</div>
+          </div>
+          <div class="mini-specs">
+            <div><span>Run Length</span><strong>60–90 seconds</strong></div>
+            <div><span>Pacing</span><strong>High-urgency countdown</strong></div>
+            <div><span>Fail Rule</span><strong>Stylized flare → 1-click retry</strong></div>
+            <div><span>Best For</span><strong>Demo Day &amp; contest judges</strong></div>
+          </div>
+          <div class="loop-strip">
+            <strong>Outer Loop</strong>
+            38°C Thermal Alarm → Scan Live GAMA Heat Map → Tongs to Sand Drum + Pull LPG Fuel Bridges + Slide Firebreaks → Cool Below Flashpoint
+          </div>
+          <ul>
+            <li><strong>Instant Replay Challenge:</strong> Jump straight into emergency containment across 3 rack layouts (<em>Standard / Heatwave / Packed Yard</em>).</li>
+            <li><strong>Emergent GAMA Coupling:</strong> Heat spreads from neighbor to neighbor in real time—every shelf move changes the simulation outcome.</li>
+          </ul>
+        </article>
+
+        <!-- Mode 3 -->
+        <article class="mode-card mc-purple">
+          <div>
+            <div class="tag-row"><span class="tag tag-purple">School Mode</span><span class="tag tag-green">Pilot Essential</span></div>
+            <div class="mode-title">3. Classroom Co-Op — "Mirror &amp; Callout"</div>
+            <div class="mode-sub">Designed for 1 Meta Quest + 20–40 watching classmates</div>
+          </div>
+          <div class="mini-specs">
+            <div><span>Session Length</span><strong>5–10 mins / student</strong></div>
+            <div><span>Pacing</span><strong>Teacher-controlled</strong></div>
+            <div><span>Fail Rule</span><strong>Freeze &amp; discuss rewind</strong></div>
+            <div><span>Best For</span><strong>Cambodian classrooms &amp; pilots</strong></div>
+          </div>
+          <div class="loop-strip">
+            <strong>Outer Loop</strong>
+            Teacher Picks Any Shift/Hazard → VR Student Scans Clue → Class Checks 1-Page Manual &amp; Shouts Guidance → Execute &amp; Freeze-Discuss → Rotate
+          </div>
+          <ul>
+            <li><strong>Teacher Control Panel:</strong> Jump directly to any Shift or Hazard without replaying intros; pause/rewind reactions mid-flight; toggle Khmer/English.</li>
+            <li><strong>Active Spectators:</strong> A printable 1-page bilingual <em>Yard Safety Manual</em> turns the whole class into the VR player's "Mission Control" team.</li>
+          </ul>
+        </article>
+
+        <!-- Mode 4 -->
+        <article class="mode-card mc-amber">
+          <div>
+            <div class="tag-row"><span class="tag tag-amber">Arcade Replay</span><span class="tag tag-blue">Stretch Goal</span></div>
+            <div class="mode-title">4. Arcade Mode — "2-Minute Chaos Shift"</div>
+            <div class="mode-sub">Fast-paced sorting waves, streaks &amp; high scores</div>
+          </div>
+          <div class="mini-specs">
+            <div><span>Run Length</span><strong>2 minutes</strong></div>
+            <div><span>Pacing</span><strong>Escalates every 30s</strong></div>
+            <div><span>Fail Rule</span><strong>3 Safety Strikes ends shift</strong></div>
+            <div><span>Best For</span><strong>Replayability &amp; competition</strong></div>
+          </div>
+          <div class="loop-strip">
+            <strong>Outer Loop</strong>
+            Rolling Cart Accelerates → Rapidly Scan &amp; Unpack Disguised Waste → Build x2/x3/x5 Streak Multipliers → Handle Mini-Hotspots → Earn Rank
+          </div>
+          <ul>
+            <li><strong>Pure Reuse, Huge Fun:</strong> Uses the exact Campaign cart, gadgets, and bins—adding wave speed, 3 strikes, and Yard Ranks (<em>Trainee → Hazmat Detective → Master Reactor Tech</em>).</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Quick "Which Mode When?" + Comparison Table -->
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card" style="border-left:4px solid var(--green);">
+          <h3>Full Solo Playthrough</h3>
+          <p>Play the <strong>6-Shift Main Campaign</strong> (~40 min) to unlock every gadget, upgrade the yard, and master all 3 chemistry levels.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--purple);">
+          <h3>Inside a Classroom</h3>
+          <p>Use <strong>Classroom Co-Op Mode</strong>: mirror Quest to a projector, hand out the 1-page Safety Manual, and rotate students every 6 minutes.</p>
+        </div>
+        <div class="card" style="border-left:4px solid var(--red);">
+          <h3>SIMPLE Contest Demo Booth</h3>
+          <p>Launch <strong>Crisis Mode (60s Rescue)</strong> or <strong>Shift 5 (GAMA Molecular Lens)</strong> for judges—instant interactive wow-factor!</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Game Mode</th>
+              <th>Length</th>
+              <th>Outer Loop Driver</th>
+              <th>Time Pressure</th>
+              <th>Failure Rule</th>
+              <th>GAMA Role</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Main Campaign (6 Shifts)</strong></td>
+              <td>35–45 min</td>
+              <td>6-Shift story arc + weather twists + 5 yard upgrades</td>
+              <td>Self-paced (Climax S6)</td>
+              <td>Safe instant rewind</td>
+              <td>S5 Particles + S6 Heat Climax</td>
+              <td><span class="tag tag-green">MVP + Full Arc</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. Crisis Mode</strong></td>
+              <td>60–90 sec</td>
+              <td>38°C thermal countdown + 3 difficulty layouts</td>
+              <td>High (rising temp)</td>
+              <td>Stylized flare → 1-click retry</td>
+              <td>Live Neighbor Heat Spread</td>
+              <td><span class="tag tag-amber">Round 2 Highlight</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. Classroom Co-Op</strong></td>
+              <td>5–10 min/rot</td>
+              <td>Teacher quick-launch + freeze-discuss + class callouts</td>
+              <td>Teacher-paused</td>
+              <td>Guided discussion rewind</td>
+              <td>Any Shift on Demand</td>
+              <td><span class="tag tag-green">Pilot Essential</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. Arcade Chaos Shift</strong></td>
+              <td>2 min</td>
+              <td>Escalating cart waves + x2–x5 streak combos</td>
+              <td>Medium → High</td>
+              <td>3 Safety Strikes ends shift</td>
+              <td>Random Mini-Hotspots</td>
+              <td><span class="tag tag-purple">Stretch Goal</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. EXTENDED 6-SHIFT MAIN CAMPAIGN -->
+    <section id="campaign">
+      <h2><span class="sec-num">3</span> Extended Main Campaign: "The 6-Shift Phnom Penh Yard Arc"</h2>
+      <p class="section-desc">
+        Expanded from a 15-minute mini-lab into a full <strong>35–45 minute Campaign</strong> across 6 distinct shifts (5–7 minutes each with auto-save breaks).
+        Click each Shift below to see its weather mood, gadgets, mission flow, and yard upgrade reward.
+      </p>
+
+      <div class="campaign-shell">
+        <div class="shift-selector" role="tablist">
+          <button class="shift-btn active" data-shift="s1">
+            <div class="shift-num">Shift 1 • MVP</div>
+            <div class="shift-name">First Day: Hidden Heat</div>
+            <div class="shift-time">~6 min • Macroscopic</div>
+          </button>
+          <button class="shift-btn" data-shift="s2">
+            <div class="shift-num">Shift 2 • Story</div>
+            <div class="shift-name">Acid, Rust &amp; Gas</div>
+            <div class="shift-time">~6 min • Macroscopic</div>
+          </button>
+          <button class="shift-btn" data-shift="s3">
+            <div class="shift-num">Shift 3 • MVP</div>
+            <div class="shift-name">The Battery Decoder</div>
+            <div class="shift-time">~7 min • Symbolic</div>
+          </button>
+          <button class="shift-btn" data-shift="s4">
+            <div class="shift-num">Shift 4 • Story</div>
+            <div class="shift-name">Monsoon Delivery Trap</div>
+            <div class="shift-time">~7 min • Symbolic + Twist</div>
+          </button>
+          <button class="shift-btn" data-shift="s5">
+            <div class="shift-num">Shift 5 • MVP</div>
+            <div class="shift-name">Inside the Reactor</div>
+            <div class="shift-time">~7 min • Submicroscopic</div>
+          </button>
+          <button class="shift-btn" data-shift="s6">
+            <div class="shift-num">Shift 6 • Finale</div>
+            <div class="shift-name">38°C Dry-Season Crisis</div>
+            <div class="shift-time">~6 min • GAMA Climax</div>
+          </button>
+        </div>
+
+        <!-- SHIFT 1 -->
+        <div class="shift-detail active" id="s1">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-green">Core MVP Shift</span>
+              <span class="tag tag-cyan">Johnstone L1: Macroscopic</span>
+              <span class="tag tag-red">Hazard: Lithium-Ion</span>
+            </div>
+            <h3>Shift 1 — First Day: Hidden Heat</h3>
+            <div class="detail-mood">Mood: Bright Phnom Penh Morning • Cluttered, Unshaded Yard</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>Gadgets &amp; Mechanics</h4>
+              <ul>
+                <li><strong>IR Thermal Scanner</strong> (expose hidden hot cells).</li>
+                <li><strong>Insulated Grabber Tongs</strong> (safe handling).</li>
+                <li><strong>Stress-Test Chamber</strong> (Compactor Crush &amp; Sun Lamp).</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Mission Flow (~6 min)</h4>
+              <ul>
+                <li>Meet Bong Sophea; wall sign reads <code>00 Days Since Incident</code>.</li>
+                <li>Predict &amp; crush a swollen phone battery in the chamber—watch it swell, smoke, and flare.</li>
+                <li>Triage 6 morning cart items including <strong>2 disguised lithium hazards</strong> (broken speaker + taped box) and safe decoys.</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Yard Upgrade Reward</h4>
+              <p><strong>Upgrade #1:</strong> Installs a <strong>Sun Shade Canopy</strong> and color-coded Battery/E-Waste bins. Board flips to <code>01</code>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIFT 2 -->
+        <div class="shift-detail" id="s2">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-blue">Campaign Expansion</span>
+              <span class="tag tag-cyan">Johnstone L1: Macroscopic</span>
+              <span class="tag tag-amber">Hazards: Lead-Acid &amp; LPG</span>
+            </div>
+            <h3>Shift 2 — Acid, Rust &amp; Kitchen Gas</h3>
+            <div class="detail-mood">Mood: Humid Late Morning • Motorbike Shop &amp; Street-Food Delivery</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>Gadgets &amp; Mechanics</h4>
+              <ul>
+                <li><strong>Acoustic / Gas Sniffer Wand</strong> (3D spatial hiss &amp; acid fizz).</li>
+                <li><strong>Scrap-Metal Drop Switch</strong> inside the Reaction Chamber.</li>
+                <li><strong>Dual-Gadget Triage</strong> (IR Scanner + Sniffer Wand).</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Mission Flow (~6 min)</h4>
+              <ul>
+                <li>Test a cracked motorbike battery leaking onto steel scrap (fizzes &amp; bubbles) and a dented kitchen LPG canister under heat (hisses &amp; ruptures).</li>
+                <li>Sort an 8-item mixed delivery—keep leaking acid off steel scrap and locate a hissing canister buried in kitchen trash.</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Yard Upgrade Reward</h4>
+              <p><strong>Upgrade #2:</strong> Installs <strong>Acid-Proof Plastic Trays</strong> and a <strong>Shaded Ventilated Gas Rack</strong>. Board flips to <code>02</code>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIFT 3 -->
+        <div class="shift-detail" id="s3">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-green">Core MVP Shift</span>
+              <span class="tag tag-purple">Johnstone L2: Symbolic</span>
+              <span class="tag tag-red">Hazards: Li-Ion &amp; Lead-Acid Equations</span>
+            </div>
+            <h3>Shift 3 — The Chemical Decoder</h3>
+            <div class="detail-mood">Mood: Warm Midday Workshop (35°C) • Reactor Scales Activated</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>Gadgets &amp; Mechanics</h4>
+              <ul>
+                <li><strong>Fuel Cartridges &amp; Coefficient Valve Wheels</strong>.</li>
+                <li><strong>Physical Tipping Atom Balance Scale</strong>.</li>
+                <li><strong>Symptom-to-Product Hoses</strong> unlocking Countermeasures.</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Mission Flow (~7 min)</h4>
+              <ul>
+                <li>Balance Li-ion breakdown (<code>LiPF6 → LiF + PF5</code>, <code>PF5 + H2O → POF3 + 2 HF</code>) and link <em>Toxic Smoke</em> to <code>HF</code>.</li>
+                <li>Balance Lead-acid corrosion (<code>Fe + H2SO4 → FeSO4 + H2</code>) and link <em>Bubbles</em> to <code>H2</code>.</li>
+                <li>Unlock critical rule: <strong>"NEVER throw water on Li-ion electrolyte fumes!"</strong></li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Yard Upgrade Reward</h4>
+              <p><strong>Upgrade #3:</strong> Installs the <strong>Dry Sand Containment Drum</strong> and bilingual Khmer/English warning posters. Board flips to <code>03</code>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIFT 4 -->
+        <div class="shift-detail" id="s4">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-blue">Campaign Expansion</span>
+              <span class="tag tag-purple">Johnstone L2: Symbolic + Applied Twist</span>
+              <span class="tag tag-amber">Hazard: LPG + Monsoon Water Trap</span>
+            </div>
+            <h3>Shift 4 — Fire Triangle &amp; Monsoon Delivery Trap</h3>
+            <div class="detail-mood">Mood: Sudden Cambodian Rainstorm • Rain Audio on Tin Roof!</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>New Twist &amp; Mechanics</h4>
+              <ul>
+                <li><strong>LPG Combustion Scale:</strong> Balance <code>C3H8 + 5 O2 → 3 CO2 + 4 H2O</code>.</li>
+                <li><strong>Monsoon Humidity Twist:</strong> Wet boxes arrive dripping—apply Shift 3's water-hazard chemistry rule!</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Mission Flow (~7 min)</h4>
+              <ul>
+                <li>Decode propane combustion and connect the 3 sides of the <strong>Fire Triangle</strong> (Fuel + O₂ + Heat).</li>
+                <li>Storm hits! Rescue damaged Li-ion cells from wet puddles into dry isolation before moisture triggers toxic <code>HF</code> vapor while securing wet gas canisters.</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Yard Upgrade Reward</h4>
+              <p><strong>Upgrade #4:</strong> Installs a <strong>Weatherproof Roofed Storage Bay</strong> and movable metal <strong>Firebreak Dividers</strong>. Board flips to <code>04</code>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIFT 5 -->
+        <div class="shift-detail" id="s5">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-green">Core MVP Shift</span>
+              <span class="tag tag-cyan">Johnstone L3: Submicroscopic</span>
+              <span class="tag tag-green">GAMA Particle Simulation</span>
+            </div>
+            <h3>Shift 5 — Inside the Reactor</h3>
+            <div class="detail-mood">Mood: Calm Late Afternoon • High-Tech GAMA Molecular Dome</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>Gadgets &amp; Mechanics</h4>
+              <ul>
+                <li><strong>Quantum Molecular Lens</strong> + <strong>Bullet-Time Scrub Wheel</strong>.</li>
+                <li><strong>Quick-Scan Auto-Tagging</strong> (pulses matching symbols).</li>
+                <li><strong>3 Active Micro-Tools:</strong> Heat-Sink/Patch, Polymer Barrier, O₂ Blanket.</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Mission Flow (~7 min)</h4>
+              <ul>
+                <li>Zoom into all 3 GAMA particle domes (100–200 agents), scrub bullet-time, and tag key ions/molecules.</li>
+                <li><strong>Break each reaction live:</strong> Cool &amp; patch runaway Li-ion particles, block <code>H+</code> ions from <code>Fe</code> steel, and push <code>O2</code> away from propane!</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Yard Upgrade Reward</h4>
+              <p><strong>Upgrade #5:</strong> Activates the <strong>Digital Yard Thermal Monitor</strong> (GAMA live feed) over the storage rack. Board flips to <code>05</code>!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHIFT 6 -->
+        <div class="shift-detail" id="s6">
+          <div class="detail-banner">
+            <div class="tag-row">
+              <span class="tag tag-red">Grand Campaign Finale</span>
+              <span class="tag tag-amber">Inspired by Kampong Speu Fire</span>
+              <span class="tag tag-green">Live GAMA Heat-Spread</span>
+            </div>
+            <h3>Shift 6 — 38°C Dry-Season Heatwave (The Final Test)</h3>
+            <div class="detail-mood">Mood: Scorching 2:00 PM Golden Dry-Season Heat • Thermometer at 38°C</div>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-card">
+              <h4>Multi-Stage Climax (~6 min)</h4>
+              <ul>
+                <li><strong>Stage 1:</strong> Overloaded truck drops sun-baked waste right before inspection—unpack &amp; neutralize 2 hidden thermal hotspots fast.</li>
+                <li><strong>Stage 2:</strong> A crushed e-bike battery enters runaway! Tongs → Sand Drum, pull LPG fuel bridges, and slam in your Shift 4 Firebreaks to stop GAMA neighbor heat spread!</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Victory Epilogue</h4>
+              <ul>
+                <li>The <strong>Licensed Collection Truck</strong> (Ministry / Ecobatt inspired) arrives at the gate to haul away your safely separated crates.</li>
+                <li>Bong Sophea celebrates in Khmer &amp; English and flips the board to <strong>"SAFE YARD CERTIFIED"</strong>!</li>
+              </ul>
+            </div>
+            <div class="detail-card">
+              <h4>Post-Campaign Unlocks</h4>
+              <p>Clearing Shift 6 permanently unlocks standalone <strong>Crisis Mode (3 Layouts)</strong> and <strong>Arcade Chaos Shift</strong> for endless replayability!</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scope Safety Strip -->
+        <div class="arc-track">
+          <h3>Smart 16-Week Scope Safety (How to Ship a Longer Campaign on Time)</h3>
+          <div class="arc-steps">
+            <div class="arc-node"><strong>Contest MVP (S1, S3, S5 + S6)</strong><span>Full 3 Johnstone levels + GAMA Finale (~25 min)</span></div>
+            <div class="arc-node"><strong>Full Campaign (+ S2 &amp; S4)</strong><span>Adds dedicated Lead-Acid/LPG lab + Monsoon Rain twist (~40 min)</span></div>
+            <div class="arc-node"><strong>1 Reused Yard Scene</strong><span>Skybox, weather audio &amp; prop toggles create 6 distinct chapters</span></div>
+            <div class="arc-node"><strong>VR Comfort First</strong><span>Auto-saves every 5–7 min shift so students never get fatigued</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CORE MECHANICS CATALOG -->
+    <section id="mechanics">
+      <h2><span class="sec-num">4</span> Core Mechanics Catalog (Filter by System)</h2>
+      <p class="section-desc">
+        Every mechanic uses simple Quest controls (grab, point, pull, turn) and is tagged by technical owner (<code>Unity XR</code>, <code>GAMA ABM</code>, <code>Blender</code>).
+      </p>
+
+      <div class="filters">
+        <button class="mech-filter active" data-cat="all">All Mechanics</button>
+        <button class="mech-filter" data-cat="inspect">Inspection &amp; Tools</button>
+        <button class="mech-filter" data-cat="sorting">Handling &amp; Sorting</button>
+        <button class="mech-filter" data-cat="l1">L1 Chamber</button>
+        <button class="mech-filter" data-cat="l2">L2 Decoder Scales</button>
+        <button class="mech-filter" data-cat="l3">L3 GAMA Micro</button>
+        <button class="mech-filter" data-cat="crisis">Crisis Heat Spread</button>
+      </div>
+
+      <div class="grid-3" id="mechGrid">
+        <div class="card card-red" data-cat="inspect">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-amber">Blender</span></div>
+          <h3>IR Thermal Scanner</h3>
+          <p>Raycasts onto waste items to show live heat color (Blue &lt;30°C → Amber 35–55°C → Red 60°C+). Reveals hidden hot cells in boxes/devices and live GAMA heat.</p>
+        </div>
+
+        <div class="card card-amber" data-cat="inspect">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-purple">Audio/Haptics</span></div>
+          <h3>Acoustic / Gas Sniffer Wand</h3>
+          <p>Proximity-based Geiger beeps and controller haptic pulses that accelerate near leaking LPG seams or fizzing acid cracks.</p>
+        </div>
+
+        <div class="card card-cyan" data-cat="inspect">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-amber">Blender</span></div>
+          <h3>Snap-Open Unpacking</h3>
+          <p>One-grab lid/flap removal on suspicious cardboard boxes or broken electronics to check for trapped swollen batteries.</p>
+        </div>
+
+        <div class="card card-cyan" data-cat="sorting">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-amber">Blender</span></div>
+          <h3>Insulated Grabber Tongs</h3>
+          <p>Required for red-hot (&gt;55°C), swollen, or leaking items. Bare-handing a critical hazard gives a gentle warning buzz + Bong Sophea prompt.</p>
+        </div>
+
+        <div class="card card-green" data-cat="sorting">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-green">Pedagogy</span></div>
+          <h3>4-Target Safe Separation</h3>
+          <p>Sort into <strong>Battery/E-Waste Bin</strong>, <strong>Hazardous Rack</strong> (acid tray / shaded LPG rack), <strong>General Waste</strong> (decoys), or emergency <strong>Sand Isolation Drum</strong>.</p>
+        </div>
+
+        <div class="card card-amber" data-cat="l1">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-red">Shifts 1–2</span></div>
+          <h3>3 Stress-Test Switches + Trigger Lever</h3>
+          <p>Flip physical mistake toggles (<em>Compactor Crush</em>, <em>45°C Sun Lamp</em>, <em>Scrap Metal/Water</em>), set the 3-dial Prediction Wheel, and pull the red lever.</p>
+        </div>
+
+        <div class="card card-purple" data-cat="l2">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-purple">Shifts 3–4</span></div>
+          <h3>Fuel Cartridges &amp; Tipping Atom Scales</h3>
+          <p>Slot glowing chemical cartridges and turn valve wheels (1–5) to pour atomic spheres onto giant balance pans that physically tip until balanced.</p>
+        </div>
+
+        <div class="card card-green" data-cat="l2">
+          <div class="tag-row"><span class="tag tag-cyan">Unity XR</span><span class="tag tag-green">Shifts 3–4</span></div>
+          <h3>Symptom Hoses → Countermeasure Badges</h3>
+          <p>Plug glowing hoses from chamber symptoms (<em>Bubbles</em>, <em>Toxic Fumes</em>, <em>Flame</em>) into matching products (<code>H2</code>, <code>HF</code>, <code>CO2</code>) to unlock safety rules.</p>
+        </div>
+
+        <div class="card card-cyan" data-cat="l3">
+          <div class="tag-row"><span class="tag tag-green">GAMA ABM</span><span class="tag tag-cyan">Unity XR</span></div>
+          <h3>Molecular Lens &amp; Bullet-Time Wheel</h3>
+          <p>Hold the lens close to expand a 100–200 particle GAMA dome. Scrub time slowly and aim to auto-highlight ion/molecule names and equation symbols.</p>
+        </div>
+
+        <div class="card card-red" data-cat="l3">
+          <div class="tag-row"><span class="tag tag-green">GAMA ABM</span><span class="tag tag-red">Shift 5</span></div>
+          <h3>3 Active Micro-Intervention Tools</h3>
+          <p>Break the live reaction: <strong>Cryo Heat-Sink + Separator Patch</strong> (Li-ion), <strong>Polymer Acid Barrier</strong> (Lead-acid), and <strong>O₂ Blanket Field</strong> (LPG Fire Triangle).</p>
+        </div>
+
+        <div class="card card-red" data-cat="crisis">
+          <div class="tag-row"><span class="tag tag-green">GAMA ABM</span><span class="tag tag-amber">Shift 6 &amp; Crisis</span></div>
+          <h3>Neighbor Heat Spread &amp; Firebreaks</h3>
+          <p>GAMA agents radiate heat to items within radius <code>R</code>. Pulling fuel bridges, sliding firebreak dividers (<code>k → 0</code>), and using the Sand Drum cools the rack.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HAZARD MATRIX -->
+    <section id="hazards">
+      <h2><span class="sec-num">5</span> Hazard &amp; Safe Decoy Behavior Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hazard / Item</th>
+              <th>Gadget &amp; Visual Clues</th>
+              <th>Macroscopic Reaction (S1–S2)</th>
+              <th>Symbolic Equation &amp; Rule (S3–S4)</th>
+              <th>Submicroscopic GAMA Tool (S5)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lithium-Ion Battery</strong><br><small>Swollen phone, power bank, taped e-bike cell</small></td>
+              <td>Puffy casing, <strong>IR red-hot</strong>, heavy heartbeat haptic thump</td>
+              <td>Swells, vents thick white smoke, flares violently</td>
+              <td><code>LiPF6 → LiF + PF5</code><br><code>PF5 + H2O → POF3 + 2 HF</code><br><strong>Rule:</strong> Separate; keep cool &amp; dry</td>
+              <td><strong>Heat-Sink + Separator Patch:</strong> Slow kinetic energy &amp; halt internal short loop</td>
+            </tr>
+            <tr>
+              <td><strong>Lead-Acid Battery</strong><br><small>Cracked motorbike / car battery</small></td>
+              <td>Wet crack, white crust, <strong>Sniffer fizz</strong></td>
+              <td>Leaks acid onto steel scrap; fizzes &amp; bubbles</td>
+              <td><code>Pb + PbO2 + 2 H2SO4 → 2 PbSO4 + 2 H2O</code><br><code>Fe + H2SO4 → FeSO4 + H2</code><br><strong>Rule:</strong> Acid-proof plastic tray, off bare metal</td>
+              <td><strong>Polymer Barrier:</strong> Stop <code>H+</code> ions taking electrons from <code>Fe</code> atoms</td>
+            </tr>
+            <tr>
+              <td><strong>LPG Gas Canister</strong><br><small>Dented mini kitchen canister</small></td>
+              <td>Dented seam, <strong>3D spatial hiss</strong>, tight rapid haptic buzz</td>
+              <td>Hisses near heat/crush; ruptures into stylized flame</td>
+              <td><code>C3H8 + 5 O2 → 3 CO2 + 4 H2O</code><br><strong>Rule:</strong> Shaded, ventilated rack; never crush or heat</td>
+              <td><strong>O₂ Blanket Field:</strong> Push <code>O2</code> away from <code>C3H8</code> to break Fire Triangle</td>
+            </tr>
+            <tr>
+              <td><strong>Safe Decoys</strong><br><small>Plastic bottle, soda can, clean cardboard</small></td>
+              <td>Cool blue on IR, silent on Sniffer, intact shell</td>
+              <td>No reaction in chamber</td>
+              <td>Control group (General / Recyclables Bin)</td>
+              <td>Rewards genuine inspection over random guessing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. QUEST COMFORT & SAFETY -->
+    <section id="guardrails">
+      <h2><span class="sec-num">6</span> Quest 2 Performance, Comfort &amp; Safety Guardrails</h2>
+      <div class="grid-3">
+        <div class="card card-green">
+          <h3>VR Comfort First</h3>
+          <ul>
+            <li>Seated or standing play; adjustable table height &amp; left/right-hand toggle.</li>
+            <li><strong>Zero artificial walking:</strong> Everything sits within a 180° curved workbench + rolling cart.</li>
+            <li>Steady warning glows (no strobing/flashing); natural 5–7 min shift breaks.</li>
+          </ul>
+        </div>
+        <div class="card card-cyan">
+          <h3>Quest 2 Performance Budget</h3>
+          <ul>
+            <li>Cap live GAMA particles at <strong>100–200 low-poly instanced spheres</strong>.</li>
+            <li>Reuse 1 Phnom Penh yard scene across all 6 Shifts and 4 Game Modes.</li>
+            <li>Auto-fallback to recorded GAMA trajectories if live coupling drops below 72 FPS.</li>
+          </ul>
+        </div>
+        <div class="card card-amber">
+          <h3>Scientific &amp; Ethical Safety</h3>
+          <ul>
+            <li>Stylized consequences inside safe boundaries—never DIY recipes or hazardous quantities.</li>
+            <li>All models labelled <em>"Simplified model"</em> and verified by chemistry mentor.</li>
+            <li>100% offline-capable with full Khmer &amp; English voice and subtitles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Rubbish Reactor v1.1 — Single-File Gameplay Blueprint (Team QUANTA / SIMPLE Project)</div>
+      <div>Offline Standalone HTML • Print-ready (Ctrl+P)</div>
+    </footer>
+
+  </main>
+
+  <script>
+    // 6-Shift Campaign Selector
+    const shiftBtns = document.querySelectorAll(".shift-btn");
+    const shiftDetails = document.querySelectorAll(".shift-detail");
+    shiftBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        shiftBtns.forEach(b => b.classList.remove("active"));
+        shiftDetails.forEach(d => d.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.shift).classList.add("active");
+      });
+    });
+
+    // Mechanics Filter
+    const mechFilters = document.querySelectorAll(".mech-filter");
+    const mechCards = document.querySelectorAll("#mechGrid .card");
+    mechFilters.forEach(btn => {
+      btn.addEventListener("click", () => {
+        mechFilters.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        mechCards.forEach(card => {
+          card.style.display = (cat === "all" || card.dataset.cat === cat) ? "block" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

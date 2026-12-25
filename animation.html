@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rubbish Reactor v1.1 — Trailer-Style Animated Motion Studio (Synced Female Voice &amp; All 4 Modes)</title>
+  <style>
+    :root {
+      --bg: #070b11;
+      --panel: #101723;
+      --card: #162030;
+      --card-hi: #1e2c42;
+      --border: #27374f;
+      --text: #eef4fb;
+      --muted: #93a7c2;
+      --amber: #f59e0b;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --red: #fb7185;
+      --purple: #a78bfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Leelawadee UI", sans-serif;
+      background:
+        radial-gradient(920px 500px at 82% -10%, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(720px 440px at 14% 10%, rgba(245, 158, 11, 0.11), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: rgba(10, 15, 23, 0.94);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 0.98rem; }
+
+    .badge {
+      background: linear-gradient(135deg, var(--amber), #ea580c);
+      color: #111;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      color: var(--cyan);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: 0.16s ease;
+    }
+
+    .nav-btn:hover { background: #1f2d42; border-color: var(--cyan); }
+
+    .stage-wrap {
+      max-width: 1260px;
+      width: 100%;
+      margin: 14px auto 34px;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    /* 4-Video Mode Switcher */
+    .playlist-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mode-vid-btn {
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--muted);
+      transition: 0.16s ease;
+    }
+
+    .mode-vid-btn:hover { background: var(--card); color: var(--text); border-color: #3f5575; }
+
+    .mode-vid-btn.active {
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.15), rgba(245, 158, 11, 0.13));
+      border-color: var(--amber);
+      color: var(--text);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.32);
+    }
+
+    .mv-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 3px;
+    }
+
+    .mv-title { font-size: 0.92rem; font-weight: 800; color: var(--text); }
+    .mv-sub { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .dot-green { color: var(--green); }
+    .dot-red { color: var(--red); }
+    .dot-purple { color: var(--purple); }
+    .dot-amber { color: var(--amber); }
+
+    /* Theater Box */
+    .theater {
+      background: #05080d;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.62);
+      position: relative;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #080d14;
+      overflow: hidden;
+    }
+
+    canvas { width: 100%; height: 100%; display: block; }
+
+    /* Voice-Synced Word-by-Word Subtitle Bar (Trailer Style!) */
+    .subtitle-overlay {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      max-width: 88%;
+      background: rgba(7, 11, 18, 0.86);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 11px 24px;
+      border-radius: 14px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .sub-words {
+      font-size: clamp(0.95rem, 1.65vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.36;
+      letter-spacing: 0.15px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .sub-word {
+      display: inline-block;
+      margin: 0 3px;
+      color: rgba(236, 242, 249, 0.56);
+      transition: color 0.1s ease, transform 0.1s ease;
+    }
+
+    .sub-word.spoken {
+      color: #f8fafc;
+    }
+
+    .sub-word.current {
+      color: #fde047;
+      transform: scale(1.08);
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.65), 0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+    }
+
+    /* Start Overlay */
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 10, 16, 0.64);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 10;
+      text-align: center;
+      padding: 20px;
+      transition: opacity 0.28s ease;
+    }
+
+    .start-overlay.hidden { opacity: 0; pointer-events: none; }
+
+    .start-title {
+      font-size: clamp(1.35rem, 2.9vw, 2.3rem);
+      font-weight: 900;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.78);
+    }
+
+    .start-sub {
+      color: #d0deef;
+      font-size: clamp(0.86rem, 1.35vw, 1.01rem);
+      max-width: 700px;
+    }
+
+    .start-btns { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+    .big-play {
+      cursor: pointer;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #0b1017;
+      background: linear-gradient(135deg, #fde047, #f59e0b);
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .big-play:hover { transform: scale(1.04); }
+
+    .big-play-alt {
+      cursor: pointer;
+      border: 1.5px solid var(--cyan);
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(10, 18, 28, 0.88);
+      transition: transform 0.15s ease;
+    }
+
+    .big-play-alt:hover { transform: scale(1.03); background: rgba(34, 211, 238, 0.16); }
+
+    /* Controls Bar */
+    .controls {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scrubber-row { display: flex; align-items: center; gap: 12px; }
+
+    .time-label {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.81rem;
+      color: var(--muted);
+      min-width: 112px;
+    }
+
+    input[type="range"] { flex: 1; accent-color: var(--amber); cursor: pointer; height: 6px; }
+
+    .btn-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-group { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    button.ctrl, select.ctrl {
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      transition: 0.15s ease;
+    }
+
+    select.ctrl { max-width: 280px; }
+    button.ctrl:hover, select.ctrl:hover { background: var(--card-hi); border-color: #4a6285; }
+    button.ctrl.active { background: rgba(34, 211, 238, 0.15); border-color: var(--cyan); color: var(--cyan); }
+    button.ctrl.primary { background: var(--amber); color: #111; border-color: var(--amber); }
+    button.ctrl.primary:hover { background: #fbbf24; }
+    button.ctrl.rec { background: rgba(251, 113, 133, 0.16); border-color: var(--red); color: var(--red); }
+
+    .voice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .voice-tip { font-size: 0.76rem; color: #9fb2c9; }
+    .voice-tip strong { color: var(--green); }
+
+    /* Dynamic Chapters */
+    .chapters {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+    }
+
+    .chap-btn {
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--muted);
+      transition: 0.16s ease;
+    }
+
+    .chap-btn:hover { background: var(--card); color: var(--text); }
+    .chap-btn.active {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(34, 211, 238, 0.1));
+      border-color: var(--amber);
+      color: var(--text);
+    }
+
+    .chap-num { font-size: 0.68rem; font-weight: 900; text-transform: uppercase; color: var(--amber); }
+    .chap-title { font-size: 0.82rem; font-weight: 800; color: var(--text); margin-top: 2px; line-height: 1.2; }
+    .chap-dur { font-size: 0.71rem; color: var(--muted); margin-top: 3px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">Voice-Synced Studio</span>
+      <span>Rubbish Reactor v1.1 — Cel-Shaded Trailer &amp; All 4 Modes</span>
+    </div>
+    <a href="index.html" class="nav-btn">← Back to v1.1 Concept</a>
+  </header>
+
+  <main class="stage-wrap">
+    <!-- 4-VIDEO MODE PLAYLIST -->
+    <div class="playlist-bar" id="playlistBar">
+      <button class="mode-vid-btn active" data-vid="campaign">
+        <div class="mv-top"><span class="dot-green">● Video 1 • Main Mode</span><span>12 Beats</span></div>
+        <div class="mv-title">Main Campaign (6 Shifts)</div>
+        <div class="mv-sub">See It → Write It → Zoom In → Fireproof Drum → 3-Star Complete</div>
+      </button>
+      <button class="mode-vid-btn" data-vid="crisis">
+        <div class="mv-top"><span class="dot-red">● Video 2 • Survival</span><span>7 Beats</span></div>
+        <div class="mv-title">Crisis: Dry-Season Rescue</div>
+        <div class="mv-sub">3 Rack Layouts, GAMA Heat Spread, 1-Click Retry &amp; Gold Medal</div>
+      </button>
+      <button class="mode-vid-btn" data-vid="classroom">
+        <div class="mv-top"><span class="dot-purple">● Video 3 • School Co-Op</span><span>7 Beats</span></div>
+        <div class="mv-title">Classroom: Mirror &amp; Callout</div>
+        <div class="mv-sub">1 Meta Quest + Mirrored Screen + Teacher Tablet + 30 Students</div>
+      </button>
+      <button class="mode-vid-btn" data-vid="arcade">
+        <div class="mv-top"><span class="dot-amber">● Video 4 • High Score</span><span>7 Beats</span></div>
+        <div class="mv-title">Arcade: 2-Min Chaos Shift</div>
+        <div class="mv-sub">Fast Waves, Thermal Scan, x5 Streaks, 3 Strikes &amp; Leaderboard</div>
+      </button>
+    </div>
+
+    <!-- CINEMA THEATER -->
+    <div class="theater" id="theaterBox">
+      <div class="canvas-box">
+        <canvas id="stage" width="1280" height="720"></canvas>
+
+        <!-- EXACT VOICE-SYNCED KARAOKE SUBTITLES -->
+        <div class="subtitle-overlay" id="subBox">
+          <div class="sync-pill"><span class="sync-dot"></span> <span id="subAct">VOICE-SYNCED SUBTITLES READY</span></div>
+          <div class="sub-words" id="subWords"><span class="sub-word spoken">Press Play — female trailer narrator &amp; word-by-word captions stay 100% in sync!</span></div>
+        </div>
+
+        <div class="start-overlay" id="startOverlay">
+          <div class="start-title" id="overlayTitle">RUBBISH REACTOR v1.1 — VOICE-SYNCED STUDIO</div>
+          <div class="start-sub" id="overlaySub">
+            Upbeat <strong>Female Trailer Narrator</strong> with <strong>exact word-by-word synced subtitles</strong> (never cuts off or drifts!),
+            upbeat electronic music, cel-shaded Phnom Penh yard visuals with Khmer/English bins, and full animated explainers for all 4 Game Modes!
+          </div>
+          <div class="start-btns">
+            <button class="big-play" id="btnBigPlay">▶ Play This Mode Video</button>
+            <button class="big-play-alt" id="btnPlayAll">▶▶ Play All 4 Mode Videos</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="scrubber-row">
+          <span class="time-label" id="timeLabel">Beat 1 / 12</span>
+          <input type="range" id="scrubber" min="0" max="11" step="0.01" value="0" />
+        </div>
+
+        <div class="btn-bar">
+          <div class="btn-group">
+            <button class="ctrl primary" id="btnPlayPause">▶ Play</button>
+            <button class="ctrl" id="btnPrev">⏮ Prev Beat</button>
+            <button class="ctrl" id="btnNext">⏭ Next Beat</button>
+            <button class="ctrl" id="btnAutoNext">🔁 Play All 4: OFF</button>
+            <button class="ctrl" id="btnSpeed">Speed: 1.0x</button>
+          </div>
+          <div class="btn-group">
+            <button class="ctrl active" id="btnSfx">🔊 SFX: ON</button>
+            <button class="ctrl active" id="btnMusic">🎵 Upbeat Music: ON</button>
+            <button class="ctrl active" id="btnVoice">🎙 Female Voice: ON</button>
+            <button class="ctrl active" id="btnSubs">💬 Synced Subs: ON</button>
+            <button class="ctrl" id="btnRecord">⏺ Export .webm</button>
+            <button class="ctrl" id="btnFull">⛶ Fullscreen</button>
+          </div>
+        </div>
+
+        <!-- FEMALE TRAILER VOICE ACTOR STUDIO BAR -->
+        <div class="voice-row">
+          <div class="btn-group">
+            <span style="font-weight:800; color:var(--text);">🎙 Voice Actor (Female Trailer Style First):</span>
+            <select class="ctrl" id="voiceSelect" title="Select Voice Actor"></select>
+            <button class="ctrl" id="btnTestVoice">▶ Preview Voice</button>
+          </div>
+          <div class="voice-tip" id="voiceTip">Loading upbeat female neural voices...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DYNAMIC CHAPTERS -->
+    <div class="chapters" id="chapterList"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // RUBBISH REACTOR v1.1 — BEAT-LOCKED VOICE-SYNCED ANIMATION STUDIO
+    // Exact Word-by-Word Karaoke Subtitle Sync + Female Trailer Voice Actor
+    // + Cel-Shaded Phnom Penh Yard (Khmer+EN Bins, Fireproof Drum, 3-Star HUD)
+    // =========================================================================
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+    const W = 1280, H = 720;
+
+    // =========================================================================
+    // 4 COMPLETE VIDEOS — STRUCTURED AS PUNCHY VOICE-LOCKED BEATS!
+    // Every beat locks its visual timing & word-by-word subtitle directly to the narrator!
+    // =========================================================================
+    const VIDEO_ORDER = ["campaign", "crisis", "classroom", "arcade"];
+    const VIDEOS = {
+      campaign: {
+        id: "campaign",
+        name: "Video 1: Main Campaign (6 Shifts)",
+        overlayTitle: "VIDEO 1: MAIN CAMPAIGN (6 SHIFTS)",
+        overlaySub: "Cel-shaded Phnom Penh Waste Sorting Yard: Level 1 See It, Level 2 Write It, Level 3 Zoom In, Fireproof Drum, Monsoon Twist, 38°C Crisis & 3-Star Complete!",
+        beats: [
+          {
+            chap: "Intro", banner: "RUBBISH REACTOR v1.1", subBanner: "PHNOM PENH WASTE SORTING YARD",
+            estDur: 4.4, scene: "c_intro",
+            text: "Welcome to Rubbish Reactor! Train safely in VR across a six-shift Phnom Penh campaign.",
+            speech: "Welcome to Rubbish Reactor! Train safely in VR across a six-shift Phnom Penh campaign."
+          },
+          {
+            chap: "Shift 1: See It", banner: "LEVEL 1: SEE IT", subBanner: "SHIFT 1 • MACROSCOPIC REACTIONS",
+            estDur: 5.0, scene: "c_l1_chamber",
+            text: "Level one: see the macroscopic reactions! Pull the red lever to test a damaged lithium battery.",
+            speech: "Level one: see the macroscopic reactions! Pull the red lever to test a damaged lithium battery."
+          },
+          {
+            chap: "Shift 1: IR Scan", banner: "LEVEL 1: SEE IT", subBanner: "HIDDEN HAZARD • IR THERMAL CAMERA",
+            estDur: 5.4, scene: "c_l1_thermal",
+            text: "Scan mixed waste with your thermal camera! Seventy-four degrees hot — use tongs to drop it into the Fireproof drum.",
+            speech: "Scan mixed waste with your thermal camera! Seventy-four degrees hot — use tongs to drop it into the Fireproof drum."
+          },
+          {
+            chap: "Shift 2: Sniffer", banner: "SHIFT 2: ACID & GAS", subBanner: "ACOUSTIC SNIFFER • DUAL-GADGET TRIAGE",
+            estDur: 5.5, scene: "c_s2_sniffer",
+            text: "Shift two unlocks the acoustic sniffer! Spot fizzing lead-acid leaks and hissing gas canisters, then sort them safely.",
+            speech: "Shift two unlocks the acoustic sniffer! Spot fizzing lead-acid leaks and hissing gas canisters, then sort them safely."
+          },
+          {
+            chap: "Shift 3: Write It", banner: "LEVEL 2: WRITE IT", subBanner: "WRITE IT — BALANCE THE EQUATION",
+            estDur: 5.6, scene: "c_l2_console",
+            text: "Level two: balance the chemical equations! Turn the golden rotary dials until the Balance Meter hits one hundred percent.",
+            speech: "Level two: balance the chemical equations! Turn the golden rotary dials until the Balance Meter hits one hundred percent."
+          },
+          {
+            chap: "Shift 3: Rule", banner: "COUNTERMEASURE UNLOCKED", subBanner: "PF₅ + H₂O → POF₃ + 2 HF",
+            estDur: 5.4, scene: "c_l2_rule",
+            text: "Water plus electrolyte creates toxic hydrogen fluoride gas! You unlock the golden rule: never throw water on battery fumes.",
+            speech: "Water plus electrolyte creates toxic hydrogen fluoride gas! You unlock the golden rule: never throw water on battery fumes."
+          },
+          {
+            chap: "Shift 4: Monsoon", banner: "SHIFT 4: MONSOON TRAP", subBanner: "CAMBODIAN RAINSTORM • APPLY YOUR RULE",
+            estDur: 5.2, scene: "c_s4_monsoon",
+            text: "Shift four brings a sudden Cambodian rainstorm! Rescue wet damaged batteries out of puddles into your dry sand drum.",
+            speech: "Shift four brings a sudden Cambodian rainstorm! Rescue wet damaged batteries out of puddles into your dry sand drum."
+          },
+          {
+            chap: "Shift 5: Zoom In", banner: "LEVEL 3: ZOOM IN", subBanner: "BALANCE THE REACTION & STOP THERMAL RUNAWAY!",
+            estDur: 5.4, scene: "c_l3_lens",
+            text: "Level three: zoom into colliding ions! Hold up the magnifying lens to inspect a live GAMA particle simulation.",
+            speech: "Level three: zoom into colliding ions! Hold up the magnifying lens to inspect a live GAMA particle simulation."
+          },
+          {
+            chap: "Shift 5: Break Loop", banner: "LEVEL 3: ZOOM IN", subBanner: "BULLET-TIME MICRO-INTERVENTION",
+            estDur: 5.6, scene: "c_l3_break",
+            text: "Slow time, patch the failing separator, and push oxygen away from propane — stopping the chain reaction at the atomic level!",
+            speech: "Slow time, patch the failing separator, and push oxygen away from propane — stopping the chain reaction at the atomic level!"
+          },
+          {
+            chap: "Shift 6: 38°C Crisis", banner: "HEAT EMERGENCY!", subBanner: "SHIFT 6 FINALE • 38°C DRY-SEASON CRISIS",
+            estDur: 5.4, scene: "c_s6_crisis",
+            text: "Shift six climax! In thirty-eight degree dry-season heat, live GAMA thermal waves spread toward gas canisters!",
+            speech: "Shift six climax! In thirty-eight degree dry-season heat, live GAMA thermal waves spread toward gas canisters!"
+          },
+          {
+            chap: "Shift 6: Save Yard", banner: "SAFE YARD CERTIFIED!", subBanner: "FIREPROOF CONTAINMENT & COLLECTION TRUCK",
+            estDur: 5.4, scene: "c_s6_truck",
+            text: "Safely separate waste to stop yard fires! Drop the hotspot in the Fireproof drum as the Licensed Collection Truck arrives.",
+            speech: "Safely separate waste to stop yard fires! Drop the hotspot in the Fireproof drum as the Licensed Collection Truck arrives."
+          },
+          {
+            chap: "Complete!", banner: "CAMPAIGN COMPLETE", subBanner: "3-STAR MASTERY • ALL MODES UNLOCKED",
+            estDur: 5.2, scene: "c_complete",
+            text: "Level complete! Three golden stars, ten thousand points, and all four Rubbish Reactor game modes unlocked!",
+            speech: "Level complete! Three golden stars, ten thousand points, and all four Rubbish Reactor game modes unlocked!"
+          }
+        ]
+      },
+
+      crisis: {
+        id: "crisis",
+        name: "Video 2: Crisis Mode — Dry-Season Rescue",
+        overlayTitle: "VIDEO 2: CRISIS MODE — DRY-SEASON RESCUE",
+        overlaySub: "60-second GAMA neighbor heat-spread survival mode across 3 difficulty rack layouts with instant 1-click retry and Gold Rescue Medals!",
+        beats: [
+          {
+            chap: "Mode Intro", banner: "CRISIS MODE", subBanner: "60-SECOND DRY-SEASON YARD RESCUE",
+            estDur: 5.0, scene: "k_layouts",
+            text: "Welcome to Crisis Mode! Pick from three rack layouts: Standard, Heatwave, or Packed Yard.",
+            speech: "Welcome to Crisis Mode! Pick from three rack layouts: Standard, Heatwave, or Packed Yard."
+          },
+          {
+            chap: "GAMA Spread", banner: "HEAT EMERGENCY!", subBanner: "LIVE GAMA SPATIAL HEAT PROPAGATION",
+            estDur: 5.4, scene: "k_spread",
+            text: "Every stacked item is a live GAMA agent! Wait too long, and heat jumps from damaged batteries right into gas canisters.",
+            speech: "Every stacked item is a live GAMA agent! Wait too long, and heat jumps from damaged batteries right into gas canisters."
+          },
+          {
+            chap: "Instant Retry", banner: "CHAIN REACTION FLARE", subBanner: "SAFE STYLIZED FAILURE • 1-CLICK RETRY",
+            estDur: 5.0, scene: "k_retry",
+            text: "If a gas tank overheats, you see a safe stylized flare — then tap one-click Instant Retry to jump straight back in!",
+            speech: "If a gas tank overheats, you see a safe stylized flare — then tap one-click Instant Retry to jump straight back in!"
+          },
+          {
+            chap: "Move 1: Drum", banner: "MOVE 1: ISOLATE HOTSPOT", subBanner: "THERMAL CAMERA + TONGS → FIREPROOF DRUM",
+            estDur: 5.2, scene: "k_move1",
+            text: "Move one: scan the hottest cell with your thermal camera, grab it with tongs, and drop it into the Fireproof drum!",
+            speech: "Move one: scan the hottest cell with your thermal camera, grab it with tongs, and drop it into the Fireproof drum!"
+          },
+          {
+            chap: "Move 2: Bridge", banner: "MOVE 2: BREAK FUEL BRIDGE", subBanner: "MOVE LPG AWAY FROM HEAT RADIUS",
+            estDur: 4.8, scene: "k_move2",
+            text: "Move two: pull every gas canister out of the heat zone over to the shaded ventilated rack!",
+            speech: "Move two: pull every gas canister out of the heat zone over to the shaded ventilated rack!"
+          },
+          {
+            chap: "Move 3: Divider", banner: "MOVE 3: FIREBREAK", subBanner: "BLOCK THERMAL CONDUCTION (k → 0)",
+            estDur: 4.8, scene: "k_move3",
+            text: "Move three: slam a steel firebreak divider between warm crates to cut off heat transfer completely!",
+            speech: "Move three: slam a steel firebreak divider between warm crates to cut off heat transfer completely!"
+          },
+          {
+            chap: "Gold Medal!", banner: "YARD STABILIZED!", subBanner: "CRISIS MODE COMPLETE • GOLD MEDAL",
+            estDur: 5.2, scene: "k_win",
+            text: "All cells cooled to green! You earn a Gold Rescue Medal — the ultimate sixty-second showcase for Demo Day!",
+            speech: "All cells cooled to green! You earn a Gold Rescue Medal — the ultimate sixty-second showcase for Demo Day!"
+          }
+        ]
+      },
+
+      classroom: {
+        id: "classroom",
+        name: "Video 3: Classroom Co-Op — Mirror & Callout",
+        overlayTitle: "VIDEO 3: CLASSROOM CO-OP — MIRROR & CALLOUT",
+        overlaySub: "1 Meta Quest headset mirrored to a projector, a Teacher Control Tablet with Freeze-Discuss, and 30 active classmates calling out clues!",
+        beats: [
+          {
+            chap: "1 Headset", banner: "CLASSROOM CO-OP MODE", subBanner: "1 META QUEST • 30 ACTIVE STUDENTS",
+            estDur: 5.2, scene: "cl_wide",
+            text: "Only have one VR headset for your class? Classroom Co-Op mirrors the Quest screen so thirty students play together!",
+            speech: "Only have one VR headset for your class? Classroom Co-Op mirrors the Quest screen so thirty students play together!"
+          },
+          {
+            chap: "Teacher Panel", banner: "TEACHER CONTROL TABLET", subBanner: "JUMP TO ANY SHIFT • KHMER & ENGLISH",
+            estDur: 5.4, scene: "cl_tablet",
+            text: "Teachers can jump straight to any Shift or hazard, toggle Khmer and English subtitles, and skip tutorials in one tap.",
+            speech: "Teachers can jump straight to any Shift or hazard, toggle Khmer and English subtitles, and skip tutorials in one tap."
+          },
+          {
+            chap: "Freeze Lab", banner: "⏸ REACTION FROZEN", subBanner: "MID-FLIGHT CLASS DISCUSSION",
+            estDur: 5.0, scene: "cl_freeze",
+            text: "Hit Freeze Reaction right in the middle of fizzing acid bubbles to pause and ask the class what gas is forming!",
+            speech: "Hit Freeze Reaction right in the middle of fizzing acid bubbles to pause and ask the class what gas is forming!"
+          },
+          {
+            chap: "Safety Manual", banner: "1-PAGE SAFETY MANUAL", subBanner: "WATCHING CLASS = MISSION CONTROL",
+            estDur: 5.2, scene: "cl_manual",
+            text: "Watching classmates hold a printed one-page bilingual Yard Safety Manual — turning the whole room into Mission Control!",
+            speech: "Watching classmates hold a printed one-page bilingual Yard Safety Manual — turning the whole room into Mission Control!"
+          },
+          {
+            chap: "Live Callouts", banner: "TEAM CALLOUTS!", subBanner: "SHOUT BIN & EQUATION CLUES TO VR PLAYER",
+            estDur: 5.2, scene: "cl_callout",
+            text: "Students check their sheet and shout: keep acid off steel — put it in the plastic tray! Dara nails the sort!",
+            speech: "Students check their sheet and shout: keep acid off steel — put it in the plastic tray! Dara nails the sort!"
+          },
+          {
+            chap: "Class Bonus", banner: "CLASS BONUS +500!", subBanner: "SHARED VICTORY & RECAP SCREEN",
+            estDur: 4.8, scene: "cl_bonus",
+            text: "Class Bonus unlocked! A clear chemistry recap pops up on the projector so everyone remembers the safe action.",
+            speech: "Class Bonus unlocked! A clear chemistry recap pops up on the projector so everyone remembers the safe action."
+          },
+          {
+            chap: "Fast Rotate", banner: "6-MINUTE ROTATION", subBanner: "100% OFFLINE • ZERO INTERNET NEEDED",
+            estDur: 5.2, scene: "cl_rotate",
+            text: "Then smoothly pass the Quest to the next student for a fresh six-minute shift — completely offline, zero internet needed!",
+            speech: "Then smoothly pass the Quest to the next student for a fresh six-minute shift — completely offline, zero internet needed!"
+          }
+        ]
+      },
+
+      arcade: {
+        id: "arcade",
+        name: "Video 4: Arcade Mode — 2-Min Chaos Shift",
+        overlayTitle: "VIDEO 4: ARCADE MODE — 2-MINUTE CHAOS SHIFT",
+        overlaySub: "Fast-paced rolling conveyor waves, disguised hot hazards, x2–x5 streak multipliers, 3 Safety Strikes, mini-hotspots & Class Leaderboard!",
+        beats: [
+          {
+            chap: "Chaos Start", banner: "ARCADE: CHAOS SHIFT", subBanner: "2-MINUTE CLOCK • ESCALATING WAVES",
+            estDur: 5.0, scene: "a_start",
+            text: "Ready for a high-score rush? Arcade Chaos Shift tests your speed across a two-minute accelerating sorting wave!",
+            speech: "Ready for a high-score rush? Arcade Chaos Shift tests your speed across a two-minute accelerating sorting wave!"
+          },
+          {
+            chap: "Fast Triage", banner: "WAVE 2 • FASTER!", subBanner: "THERMAL SCAN + UNPACK DISGUISED BOXES",
+            estDur: 5.2, scene: "a_scan",
+            text: "The conveyor speeds up every thirty seconds! Scan taped boxes, spot glowing batteries, and sort normal recyclables fast.",
+            speech: "The conveyor speeds up every thirty seconds! Scan taped boxes, spot glowing batteries, and sort normal recyclables fast."
+          },
+          {
+            chap: "x5 Streak!", banner: "x5 STREAK MULTIPLIER!", subBanner: "CHAIN PERFECT SORTS FOR BIG POINTS",
+            estDur: 5.0, scene: "a_combo",
+            text: "Chain accurate sorts without a single mistake to ignite two-times, three-times, and five-times combo streaks!",
+            speech: "Chain accurate sorts without a single mistake to ignite two-times, three-times, and five-times combo streaks!"
+          },
+          {
+            chap: "3 Strikes", banner: "SAFETY STRIKE 1 / 3!", subBanner: "SPEED NEVER BEATS SAFE INSPECTION",
+            estDur: 5.0, scene: "a_strike",
+            text: "Careful! Tossing a hazard into Normal waste costs one Safety Strike and resets your streak — never skip inspection!",
+            speech: "Careful! Tossing a hazard into Normal waste costs one Safety Strike and resets your streak — never skip inspection!"
+          },
+          {
+            chap: "Hotspot!", banner: "HEAT EMERGENCY!", subBanner: "SUDDEN MINI-HOTSPOT ON CONVEYOR",
+            estDur: 5.2, scene: "a_hotspot",
+            text: "Warning! A sparking pouch battery rolls down the belt — snatch it with tongs and drop it straight into the Fireproof drum!",
+            speech: "Warning! A sparking pouch battery rolls down the belt — snatch it with tongs and drop it straight into the Fireproof drum!"
+          },
+          {
+            chap: "Hero Save", banner: "+1,000 HERO SAVE!", subBanner: "STEAM EXTINGUISHED • SCORE SURGE",
+            estDur: 4.8, scene: "a_save",
+            text: "Hiss! Smoke clears and you score a massive one-thousand point Hero Save right before the buzzer!",
+            speech: "Hiss! Smoke clears and you score a massive one-thousand point Hero Save right before the buzzer!"
+          },
+          {
+            chap: "Leaderboard", banner: "MASTER REACTOR TECH!", subBanner: "YARD RANKS & CLASSROOM LEADERBOARD",
+            estDur: 5.4, scene: "a_board",
+            text: "Rank up to Master Reactor Tech and claim number one on the offline Class Leaderboard — making students line up to play again!",
+            speech: "Rank up to Master Reactor Tech and claim number one on the offline Class Leaderboard — making students line up to play again!"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE & DOM REFS
+    // =========================================================================
+    let currentVidId = "campaign";
+    let beatIdx = 0;
+    let beatElapsed = 0;
+    let globalT = 0;
+    let isPlaying = false;
+    let autoPlayAll = false;
+    let speedIdx = 1;
+    const SPEEDS = [0.85, 1.0, 1.15, 1.3];
+    let sfxEnabled = true;
+    let musicEnabled = true;
+    let voiceEnabled = true;
+    let subsEnabled = true;
+    let lastFrameMs = performance.now();
+
+    // Voice-Sync Tracking State
+    let speechFinishedForBeat = false;
+    let speechEndTimestamp = 0;
+    let boundaryActive = false;
+    let activeWordIdx = -1;
+    let activeUtteranceId = 0;
+    let beatSfxFired = {};
+
+    const playlistBtns = Array.from(document.querySelectorAll(".mode-vid-btn"));
+    const startOverlay = document.getElementById("startOverlay");
+    const overlayTitle = document.getElementById("overlayTitle");
+    const overlaySub = document.getElementById("overlaySub");
+    const subBox = document.getElementById("subBox");
+    const subActEl = document.getElementById("subAct");
+    const subWordsEl = document.getElementById("subWords");
+    const timeLabel = document.getElementById("timeLabel");
+    const scrubber = document.getElementById("scrubber");
+    const btnPlayPause = document.getElementById("btnPlayPause");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+    const btnAutoNext = document.getElementById("btnAutoNext");
+    const btnSpeed = document.getElementById("btnSpeed");
+    const btnSfx = document.getElementById("btnSfx");
+    const btnMusic = document.getElementById("btnMusic");
+    const btnVoice = document.getElementById("btnVoice");
+    const btnSubs = document.getElementById("btnSubs");
+    const btnRecord = document.getElementById("btnRecord");
+    const btnFull = document.getElementById("btnFull");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceTip = document.getElementById("voiceTip");
+    const chapterList = document.getElementById("chapterList");
+
+    // =========================================================================
+    // SMART FEMALE TRAILER VOICE ACTOR ENGINE (Matches Uploaded Reference Video!)
+    // =========================================================================
+    let rankedVoices = [];
+    let selectedVoice = null;
+
+    function scoreFemaleTrailerVoice(v) {
+      const n = (v.name || "").toLowerCase();
+      const l = (v.lang || "").toLowerCase();
+      if (!l.startsWith("en")) return -1000;
+      let s = 0;
+
+      const isFemale = /(aria|ava|jenny|emma|sonia|libby|natasha|clara|michelle|ana|sara|cora|monica|amber|ashley|elizabeth|samantha|victoria|karen|tessa|moira|hazel|susan|catherine|linda|zira|female|google us english$)/i.test(n);
+      const isMale = /(david|mark|george|richard|guy|andrew|brian|ryan|christopher|steffan|eric|roger|tony|daniel|male)/i.test(n);
+
+      // Huge boost for bright, natural female trailer neural voices!
+      if (isFemale) s += 120;
+      if (isMale) s -= 60;
+
+      // Neural / Online quality tiers
+      if (n.includes("natural")) s += 140;
+      if (n.includes("online")) s += 45;
+      if (n.includes("multilingual")) s += 20;
+
+      // Exact top matches to the uploaded female trailer voice actor!
+      if (/(aria|ava|jenny|emma|sonia)/i.test(n)) s += 55;
+      if (n === "google us english" || n.includes("google uk english female")) s += 130;
+      else if (n.includes("google")) s += 75;
+      if (n.includes("enhanced") || n.includes("premium") || n.includes("samantha")) s += 95;
+
+      // Penalize ancient robotic voices so they only appear as absolute last fallback
+      if (/(zira|david|espeak)/i.test(n)) s -= 55;
+      if (l === "en-us") s += 12;
+      else if (l === "en-gb") s += 8;
+      return s;
+    }
+
+    function populateVoices() {
+      if (!("speechSynthesis" in window)) {
+        voiceTip.innerHTML = "Speech API unavailable — synced subtitles still work!";
+        return;
+      }
+      const all = window.speechSynthesis.getVoices() || [];
+      const eng = all.filter(v => (v.lang || "").toLowerCase().startsWith("en"));
+      if (!eng.length) return;
+
+      rankedVoices = eng
+        .map(v => ({ voice: v, score: scoreFemaleTrailerVoice(v) }))
+        .sort((a, b) => b.score - a.score);
+
+      const prevName = selectedVoice ? selectedVoice.name : null;
+      voiceSelect.innerHTML = "";
+      rankedVoices.forEach((item, idx) => {
+        const opt = document.createElement("option");
+        const isFem = /(aria|ava|jenny|emma|sonia|libby|natasha|clara|michelle|samantha|karen|hazel|susan|zira|female|google us english$)/i.test(item.voice.name);
+        const tag = item.score >= 250 ? "★ Best Female Neural — " : item.score >= 180 ? "★ Studio Female — " : isFem ? "♀ " : "♂ ";
+        opt.value = String(idx);
+        opt.textContent = `${tag}${item.voice.name} (${item.voice.lang})`;
+        voiceSelect.appendChild(opt);
+      });
+
+      const keepIdx = prevName ? rankedVoices.findIndex(r => r.voice.name === prevName) : 0;
+      const pickIdx = keepIdx >= 0 ? keepIdx : 0;
+      voiceSelect.value = String(pickIdx);
+      selectedVoice = rankedVoices[pickIdx].voice;
+
+      if (rankedVoices[pickIdx].score >= 250) {
+        voiceTip.innerHTML = `<strong>★ Female Trailer Neural Voice Active!</strong> (${selectedVoice.name})`;
+      } else if (rankedVoices[pickIdx].score >= 180) {
+        voiceTip.innerHTML = `<strong>★ Bright Female Voice Active!</strong> Tip: Open in Microsoft Edge for Aria/Ava Natural Neural voices.`;
+      } else {
+        voiceTip.innerHTML = `Using local voice (${selectedVoice.name}). <strong>Tip:</strong> Open in Microsoft Edge or Chrome (online) for studio Female Neural voices like your reference video!`;
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+      setTimeout(populateVoices, 350);
+      setTimeout(populateVoices, 1100);
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      const idx = Number(voiceSelect.value);
+      if (rankedVoices[idx]) {
+        selectedVoice = rankedVoices[idx].voice;
+        voiceTip.innerHTML = `Selected Voice Actor: <strong>${selectedVoice.name}</strong>`;
+      }
+    });
+
+    // =========================================================================
+    // WORD-BY-WORD SUBTITLE RENDERER & EXACT SPEECH SYNCHRONIZER
+    // =========================================================================
+    function renderSubtitleDOM(beat, wordIndex) {
+      const words = beat.text.split(/\s+/);
+      subActEl.textContent = `${beat.banner}  •  ${beat.subBanner}`;
+      // Rebuild spans only when beat changes
+      if (subWordsEl.dataset.beatKey !== `${currentVidId}:${beatIdx}`) {
+        subWordsEl.dataset.beatKey = `${currentVidId}:${beatIdx}`;
+        subWordsEl.innerHTML = words.map((w, i) => `<span class="sub-word" data-i="${i}">${w}</span>`).join(" ");
+      }
+      const spans = subWordsEl.querySelectorAll(".sub-word");
+      spans.forEach((sp, i) => {
+        sp.classList.toggle("spoken", i < wordIndex);
+        sp.classList.toggle("current", i === wordIndex);
+      });
+    }
+
+    function computeWordStarts(str) {
+      const starts = [];
+      const re = /\S+/g;
+      let m;
+      while ((m = re.exec(str)) !== null) starts.push(m.index);
+      return starts;
+    }
+
+    function startBeatVoice(beat) {
+      activeUtteranceId++;
+      const myId = activeUtteranceId;
+      speechFinishedForBeat = false;
+      speechEndTimestamp = 0;
+      boundaryActive = false;
+      activeWordIdx = 0;
+      renderSubtitleDOM(beat, 0);
+
+      if (!voiceEnabled || !("speechSynthesis" in window)) {
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const spokenStr = beat.speech || beat.text;
+        const speechWordStarts = computeWordStarts(spokenStr);
+        const displayWords = beat.text.split(/\s+/);
+
+        const u = new SpeechSynthesisUtterance(spokenStr);
+        if (selectedVoice) u.voice = selectedVoice;
+        u.lang = selectedVoice ? selectedVoice.lang : "en-US";
+        u.rate = clamp(1.02 * SPEEDS[speedIdx], 0.8, 1.38);
+        u.pitch = 1.03; // Bright upbeat trailer delivery without distortion
+        u.volume = 0.96;
+
+        u.onstart = () => {
+          if (myId !== activeUtteranceId) return;
+          duckMusic(true);
+          activeWordIdx = 0;
+          renderSubtitleDOM(beat, 0);
+        };
+
+        // EXACT REAL-TIME WORD-BY-WORD SYNC!
+        u.onboundary = (e) => {
+          if (myId !== activeUtteranceId) return;
+          if (e.name && e.name !== "word") return;
+          boundaryActive = true;
+          let swIdx = 0;
+          for (let i = 0; i < speechWordStarts.length; i++) {
+            if (e.charIndex >= speechWordStarts[i]) swIdx = i;
+          }
+          const mappedIdx = Math.min(
+            displayWords.length - 1,
+            Math.floor((swIdx / Math.max(1, speechWordStarts.length)) * displayWords.length)
+          );
+          activeWordIdx = mappedIdx;
+          renderSubtitleDOM(beat, activeWordIdx);
+        };
+
+        u.onend = () => {
+          if (myId !== activeUtteranceId) return;
+          duckMusic(false);
+          activeWordIdx = displayWords.length; // mark all spoken
+          renderSubtitleDOM(beat, activeWordIdx);
+          speechFinishedForBeat = true;
+          speechEndTimestamp = beatElapsed;
+        };
+
+        u.onerror = () => {
+          if (myId !== activeUtteranceId) return;
+          duckMusic(false);
+          speechFinishedForBeat = true;
+          speechEndTimestamp = beatElapsed;
+        };
+
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        speechFinishedForBeat = true;
+        speechEndTimestamp = beatElapsed;
+      }
+    }
+
+    document.getElementById("btnTestVoice").addEventListener("click", () => {
+      const sample = {
+        banner: "VOICE PREVIEW", subBanner: "FEMALE TRAILER NARRATOR",
+        text: "Welcome to Rubbish Reactor! Level one: see the macroscopic reactions. Safely separate waste to stop yard fires!",
+        speech: "Welcome to Rubbish Reactor! Level one: see the macroscopic reactions. Safely separate waste to stop yard fires!"
+      };
+      subWordsEl.dataset.beatKey = "preview";
+      startBeatVoice(sample);
+    });
+
+    // =========================================================================
+    // UPBEAT ELECTRONIC TRAILER MUSIC & PROCEDURAL SFX (Web Audio API)
+    // =========================================================================
+    let audioCtx = null, masterBus = null, mediaDest = null, musicGain = null;
+    let musicTimer = null, musicStep = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = new AC();
+        masterBus = audioCtx.createGain();
+        masterBus.gain.value = 0.92;
+        masterBus.connect(audioCtx.destination);
+        try {
+          mediaDest = audioCtx.createMediaStreamDestination();
+          masterBus.connect(mediaDest);
+        } catch (e) {}
+        musicGain = audioCtx.createGain();
+        musicGain.gain.value = musicEnabled ? 0.055 : 0.0001;
+        musicGain.connect(masterBus);
+        startUpbeatElectronicMusic();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function duckMusic(speaking) {
+      if (!musicGain || !audioCtx) return;
+      const target = !musicEnabled ? 0.0001 : speaking ? 0.024 : 0.058;
+      musicGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.1);
+    }
+
+    // Upbeat Electronic Game-Trailer Beat (120 BPM bright synth arpeggio + soft kick!)
+    function startUpbeatElectronicMusic() {
+      if (musicTimer) return;
+      const bassLine = [130.8, 130.8, 164.8, 196.0, 174.6, 174.6, 196.0, 146.8]; // C - E - G - F - G - D
+      const arpNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+      musicTimer = setInterval(() => {
+        if (!isPlaying || !musicEnabled || !audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        const step = musicStep++;
+
+        // Bright pluck synth arpeggio
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(arpNotes[step % arpNotes.length], now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.26, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(g); g.connect(musicGain);
+        osc.start(now); osc.stop(now + 0.24);
+
+        // Soft warm electronic bass pulse on even beats
+        if (step % 2 === 0) {
+          const bOsc = audioCtx.createOscillator();
+          const bg = audioCtx.createGain();
+          bOsc.type = "sine";
+          bOsc.frequency.setValueAtTime(bassLine[Math.floor(step / 2) % bassLine.length], now);
+          bg.gain.setValueAtTime(0.0001, now);
+          bg.gain.linearRampToValueAtTime(0.32, now + 0.02);
+          bg.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+          bOsc.connect(bg); bg.connect(musicGain);
+          bOsc.start(now); bOsc.stop(now + 0.4);
+        }
+      }, 250); // Crisp 120 BPM 8th-note groove!
+    }
+
+    function playTone(freq, dur, type = "sine", vol = 0.08, slideTo = null) {
+      if (!sfxEnabled || !audioCtx || !masterBus) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + dur);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain); gain.connect(masterBus);
+      osc.start(now); osc.stop(now + dur + 0.02);
+    }
+
+    function playNoise(dur, vol = 0.06, bandpass = 1100) {
+      if (!sfxEnabled || !audioCtx || !masterBus) return;
+      const bufSize = Math.floor(audioCtx.sampleRate * dur);
+      const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "bandpass"; filter.frequency.value = bandpass;
+      const gain = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      src.connect(filter); filter.connect(gain); gain.connect(masterBus);
+      src.start(now);
+    }
+
+    function triggerBeatSFX(scene, p) {
+      const once = (tag, cond, fn) => {
+        const k = `${currentVidId}:${beatIdx}:${tag}`;
+        if (cond && !beatSfxFired[k]) { beatSfxFired[k] = true; fn(); }
+      };
+      if (scene === "c_l1_chamber") {
+        once("lev", p > 0.25, () => playTone(165, 0.14, "square", 0.06, 95));
+        once("spk", p > 0.48, () => { playNoise(0.55, 0.09, 1600); playTone(130, 0.35, "sawtooth", 0.05, 60); });
+      } else if (scene === "c_l1_thermal" || scene === "k_move1" || scene === "a_hotspot") {
+        once("ir", p > 0.15, () => { playTone(980, 0.08, "square", 0.045); setTimeout(() => playTone(1240, 0.1, "square", 0.05), 140); });
+        once("hiss", p > 0.65, () => playNoise(0.85, 0.09, 2100)); // Extinguishing steam hiss!
+      } else if (scene === "c_s2_sniffer") {
+        once("sn", p > 0.2, () => { playTone(1420, 0.07, "sine", 0.05); setTimeout(() => playTone(1640, 0.08, "sine", 0.05), 180); });
+      } else if (scene === "c_l2_console") {
+        once("clk", p > 0.2, () => playTone(680, 0.06, "triangle", 0.06));
+        once("bal", p > 0.68, () => { playTone(523, 0.12, "sine", 0.07); setTimeout(() => playTone(784, 0.12, "sine", 0.07), 100); setTimeout(() => playTone(1046, 0.28, "sine", 0.08), 200); });
+      } else if (scene === "c_s4_monsoon") {
+        once("rn", p > 0.05, () => playNoise(1.4, 0.045, 1700));
+      } else if (scene === "c_l3_lens") {
+        once("zm", p > 0.15, () => playTone(260, 0.45, "sine", 0.06, 880));
+      } else if (scene === "c_l3_break") {
+        once("cl", p > 0.5, () => { playNoise(0.45, 0.05, 1900); playTone(760, 0.3, "triangle", 0.07, 520); });
+      } else if (scene === "c_s6_crisis" || scene === "k_spread") {
+        once("al", p > 0.1, () => { playTone(760, 0.16, "sawtooth", 0.045, 580); setTimeout(() => playTone(760, 0.16, "sawtooth", 0.045, 580), 320); });
+      } else if (scene === "k_retry" || scene === "a_strike") {
+        once("fl", p > 0.2, () => { playNoise(0.5, 0.08, 420); playTone(150, 0.32, "sawtooth", 0.05, 70); });
+      } else if (scene === "c_complete" || scene === "k_win" || scene === "cl_bonus" || scene === "a_board") {
+        once("st1", p > 0.12, () => playTone(523, 0.18, "triangle", 0.08));
+        once("st2", p > 0.3, () => playTone(659, 0.18, "triangle", 0.08));
+        once("st3", p > 0.48, () => playTone(784, 0.22, "triangle", 0.08));
+        once("st4", p > 0.64, () => playTone(1046, 0.36, "triangle", 0.09));
+      } else if (scene === "a_combo" || scene === "a_save") {
+        once("cb", p > 0.3, () => { playTone(784, 0.12, "triangle", 0.07); setTimeout(() => playTone(1174, 0.24, "triangle", 0.08), 110); });
+      }
+    }
+
+    // =========================================================================
+    // CEL-SHADED TRAILER VISUALS (Matching Reference Trailer Look & Khmer Signs!)
+    // =========================================================================
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const lerp = (a, b, t) => a + (b - a) * clamp(t, 0, 1);
+    const smooth = (t) => { const c = clamp(t, 0, 1); return c * c * (3 - 2 * c); };
+    const seg = (p, a, b) => smooth((p - a) / (b - a));
+
+    function roundRect(x, y, w, h, r, fill, stroke, lw = 2.5) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    // Top Comic/Game HUD Banner (Exact Trailer Look!)
+    function drawTopBanner(title, sub = "", isAlert = false) {
+      ctx.save();
+      const bw = 460, bh = sub ? 66 : 44, bx = (W - bw) / 2, by = 14;
+      roundRect(bx, by, bw, bh, 12, isAlert ? "rgba(127, 29, 29, 0.92)" : "rgba(15, 23, 36, 0.9)", isAlert ? "#fb7185" : "#f59e0b", 3);
+      ctx.textAlign = "center";
+      ctx.fillStyle = isAlert ? "#fecdd3" : "#fde047";
+      ctx.font = "900 21px -apple-system, Segoe UI, sans-serif";
+      ctx.fillText(title, W / 2, by + 29);
+      if (sub) {
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "800 12px -apple-system, Segoe UI, sans-serif";
+        ctx.fillText(sub, W / 2, by + 51);
+      }
+      ctx.textAlign = "left";
+      ctx.restore();
+    }
+
+    // Covered Phnom Penh Waste Sorting Yard (Cel-Shaded Style Matching Uploaded Video!)
+    function drawCelShadedYard(t, opts = {}) {
+      const { mood = "bright", tempText = "35°C", showWorker = true, workerWave = false, workerClap = false } = opts;
+
+      // Sky (Bright blue tropical sky, Monsoon storm, or 38°C Golden Dry-Season!)
+      const sky = ctx.createLinearGradient(0, 0, 0, 420);
+      if (mood === "bright") { sky.addColorStop(0, "#38bdf8"); sky.addColorStop(1, "#bae6fd"); }
+      else if (mood === "rain") { sky.addColorStop(0, "#1e293b"); sky.addColorStop(1, "#475569"); }
+      else { sky.addColorStop(0, "#7c2d12"); sky.addColorStop(0.6, "#ea580c"); sky.addColorStop(1, "#fdba74"); }
+      ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 430);
+
+      // Palm Trees in Tropical Background!
+      [[155, 345], [275, 330], [995, 340], [1145, 335]].forEach(([px, py]) => {
+        ctx.strokeStyle = "#5c4033"; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(px, py + 70); ctx.quadraticCurveTo(px - 8, py + 25, px + 4, py); ctx.stroke();
+        ctx.fillStyle = mood === "heatwave" ? "#4d7c0f" : "#15803d";
+        for (let a = 0; a < 6; a++) {
+          const ang = -Math.PI + a * 0.62;
+          ctx.beginPath();
+          ctx.ellipse(px + 4 + Math.cos(ang) * 28, py + Math.sin(ang) * 14, 30, 8, ang, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Red Shipping Container & Green Dumpster (from Reference Trailer!)
+      roundRect(350, 275, 175, 115, 4, "#b91c1c", "#1e293b", 3);
+      ctx.strokeStyle = "rgba(0,0,0,0.22)"; ctx.lineWidth = 3;
+      for (let x = 368; x < 515; x += 18) { ctx.beginPath(); ctx.moveTo(x, 280); ctx.lineTo(x, 385); ctx.stroke(); }
+      roundRect(145, 332, 125, 75, 6, "#15803d", "#1e293b", 3);
+
+      // Rubbish Mounds Left & Back
+      ctx.fillStyle = "#57534e";
+      ctx.beginPath(); ctx.moveTo(0, 465); ctx.quadraticCurveTo(160, 320, 360, 445); ctx.lineTo(360, 500); ctx.lineTo(0, 500); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#1e293b"; ctx.lineWidth = 3; ctx.stroke();
+
+      // Concrete Yard Floor
+      const flr = ctx.createLinearGradient(0, 440, 0, H);
+      flr.addColorStop(0, "#64748b"); flr.addColorStop(1, "#334155");
+      ctx.fillStyle = flr; ctx.fillRect(0, 440, W, H - 440);
+
+      // Corrugated Metal Roof + Steel Truss Beams
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 130); ctx.lineTo(1060, 92); ctx.lineTo(220, 92); ctx.lineTo(0, 130); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 5;
+      ctx.strokeRect(180, 92, 18, 355);
+      ctx.strokeRect(1082, 92, 18, 355);
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(180, 92, 18, 355);
+      ctx.fillRect(1082, 92, 18, 355);
+
+      // GREEN YARD SIGN WITH KHMER + ENGLISH TEXT (from Reference Trailer!)
+      roundRect(218, 122, 236, 70, 6, "#14532d", "#0f172a", 3);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "800 15px 'Leelawadee UI', sans-serif";
+      ctx.fillText("ទីលានញែកសំរាម", 272, 150);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 15px sans-serif";
+      ctx.fillText("WASTE SORTING YARD", 242, 176);
+
+      // Red Warning Triangle beside sign
+      ctx.beginPath(); ctx.moveTo(116, 182); ctx.lineTo(146, 130); ctx.lineTo(176, 182); ctx.closePath();
+      ctx.fillStyle = "#fef08a"; ctx.fill(); ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = "#111"; ctx.font = "900 24px sans-serif"; ctx.fillText("!", 141, 174);
+
+      // 3 COLOR-CODED BINS ON THE RIGHT (Khmer + English Labels Matching Video!)
+      const bins = [
+        { x: 878, y: 405, col: "#16a34a", kh: "ធម្មតា", en: "NORMAL" },
+        { x: 985, y: 405, col: "#2563eb", kh: "កែច្នៃឡើងវិញ", en: "RECYCLABLES" },
+        { x: 1096, y: 405, col: "#dc2626", kh: "សំរាមគ្រោះថ្នាក់", en: "HAZARDOUS" }
+      ];
+      bins.forEach(b => {
+        roundRect(b.x, b.y, 98, 126, 8, b.col, "#0f172a", 3);
+        roundRect(b.x - 4, b.y - 12, 106, 16, 4, "#1e293b", "#0f172a", 2.5);
+        ctx.fillStyle = "#fff"; ctx.textAlign = "center";
+        ctx.font = "700 11px 'Leelawadee UI', sans-serif"; ctx.fillText(b.kh, b.x + 49, b.y + 48);
+        ctx.font = "900 11px sans-serif"; ctx.fillText(b.en, b.x + 49, b.y + 68);
+        ctx.textAlign = "left";
+      });
+
+      // BONG SOPHEA standing near bins (Orange vest, blue shirt, orange cap!)
+      if (showWorker) drawYardWorker(1035, 422, t, workerWave, workerClap);
+
+      // Wall Temp Gauge Top-Right
+      roundRect(1148, 22, 106, 62, 10, "rgba(15,23,36,0.9)", mood === "heatwave" ? "#fb7185" : "#22d3ee", 2.5);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 10px sans-serif"; ctx.fillText("YARD TEMP", 1170, 41);
+      ctx.fillStyle = mood === "heatwave" ? "#fb7185" : "#fde047"; ctx.font = "900 24px Consolas, monospace"; ctx.fillText(tempText, 1168, 71);
+
+      if (mood === "rain") {
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.45)"; ctx.lineWidth = 2;
+        for (let i = 0; i < 75; i++) {
+          const rx = ((i * 97 + t * 260) % (W + 160)) - 80;
+          const ry = ((i * 53 + t * 760) % (H + 80)) - 40;
+          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 14, ry + 36); ctx.stroke();
+        }
+      }
+    }
+
+    // Cel-Shaded Bong Sophea (Orange Vest + Blue Shirt + Orange Cap — matches reference!)
+    function drawYardWorker(x, y, t, wave = false, clap = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      const bob = Math.sin(t * 3.2) * 2;
+      // Pants
+      roundRect(-14, -46, 12, 46, 4, "#a8a29e", "#0f172a", 2);
+      roundRect(2, -46, 12, 46, 4, "#a8a29e", "#0f172a", 2);
+      // Blue shirt + Orange high-vis vest
+      const ty = -104 + bob;
+      roundRect(-20, ty, 40, 60, 10, "#2563eb", "#0f172a", 2.5);
+      roundRect(-18, ty + 2, 36, 54, 8, "#f97316", "#0f172a", 2);
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(-17, ty + 32, 34, 6);
+      // Head + Orange Cap
+      ctx.fillStyle = "#e2a679"; ctx.beginPath(); ctx.arc(0, ty - 18, 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = "#f97316"; ctx.beginPath(); ctx.arc(0, ty - 24, 18, Math.PI, Math.PI * 2); ctx.closePath(); ctx.fill(); ctx.stroke();
+      roundRect(-22, ty - 26, 26, 6, 3, "#ea580c", "#0f172a", 1.5);
+      // Gesturing Arm
+      ctx.strokeStyle = "#2563eb"; ctx.lineWidth = 10; ctx.lineCap = "round";
+      const ax = wave ? -42 + Math.sin(t * 9) * 8 : clap ? -18 + Math.sin(t * 14) * 8 : -36;
+      const ay = wave ? ty - 18 : ty + 14;
+      ctx.beginPath(); ctx.moveTo(-18, ty + 12); ctx.lineTo(ax, ay); ctx.stroke();
+      ctx.restore();
+    }
+
+    // First-Person Cyber VR Glove (Black fingerless glove with glowing cyan circle!)
+    function drawVRHand(x, y, side = 1, rot = 0, leather = false) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.scale(side, 1);
+      // Forearm
+      roundRect(-24, 24, 48, 140, 12, "#d99b6c", "#0f172a", 3);
+      // Glove body
+      roundRect(-34, -36, 68, 72, 16, leather ? "#78350f" : "#1e293b", "#0f172a", 3);
+      // Fingers
+      for (let i = 0; i < 4; i++) {
+        roundRect(-28 + i * 15, -56, 12, 26, 5, leather ? "#92400e" : "#d99b6c", "#0f172a", 2);
+      }
+      if (!leather) {
+        // Glowing Cyan VR Tech Circle!
+        ctx.beginPath(); ctx.arc(0, -4, 14, 0, Math.PI * 2);
+        ctx.fillStyle = "#22d3ee"; ctx.fill();
+        ctx.strokeStyle = "#a5f3fc"; ctx.lineWidth = 3; ctx.stroke();
+      } else {
+        roundRect(-36, 22, 72, 14, 4, "#94a3b8", "#0f172a", 2);
+      }
+      ctx.restore();
+    }
+
+    // Orange-Brown RUBBISH REACTOR Machine + Glass Chamber (from Reference Trailer!)
+    function drawReactorChamber(x, y, p, t, sparking = true, leverDown = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      // Orange-brown pedestal
+      roundRect(-115, 70, 230, 175, 10, "#b45309", "#0f172a", 4);
+      roundRect(-82, 108, 164, 105, 8, "#92400e", "#0f172a", 3);
+      // Steel chamber cylinder
+      roundRect(-105, -155, 210, 232, 18, "#64748b", "#0f172a", 4);
+      roundRect(-116, -168, 232, 26, 8, "#94a3b8", "#0f172a", 3.5);
+      // Transparent glass viewport
+      roundRect(-78, -125, 156, 178, 12, "rgba(15, 23, 36, 0.82)", "#0f172a", 3.5);
+
+      // Silver pouch Li-ion battery inside!
+      const sw = sparking ? 1 + 0.18 * Math.sin(t * 14) : 1;
+      ctx.save(); ctx.scale(sw, 1);
+      roundRect(-32, -74, 64, 104, 8, "#cbd5e1", "#0f172a", 3);
+      ctx.fillStyle = "#94a3b8"; ctx.fillRect(-20, -84, 12, 10); ctx.fillRect(8, -84, 12, 10);
+      ctx.restore();
+
+      if (sparking) {
+        // Thick smoke + bright orange sparks!
+        for (let i = 0; i < 9; i++) {
+          const r = ((t * 55 + i * 21) % 72);
+          ctx.fillStyle = `rgba(226, 232, 240, ${0.5 * (1 - r / 75)})`;
+          ctx.beginPath(); ctx.arc(Math.sin(t * 4 + i) * 28, -28 - r, 16 + r * 0.2, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.strokeStyle = "#fb923c"; ctx.lineWidth = 3;
+        for (let i = 0; i < 10; i++) {
+          const a = i * 0.63 + t * 8, len = 18 + (i % 3) * 16;
+          ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(Math.cos(a) * len, -25 + Math.sin(a) * len); ctx.stroke();
+        }
+        ctx.fillStyle = "#fef08a"; ctx.beginPath(); ctx.arc(0, -25, 12 + Math.sin(t * 25) * 4, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Red-knobbed side lever!
+      ctx.save();
+      ctx.translate(108, -32);
+      ctx.rotate(lerp(-0.65, 0.72, leverDown));
+      ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 9; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(68, -36); ctx.stroke();
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(72, -38, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3; ctx.stroke();
+      ctx.restore();
+      ctx.restore();
+    }
+
+    // Grey FIREPROOF Metal Drum (Khmer + English Text matching Reference Video!)
+    function drawFireproofDrum(x, y, smoking = 0, t = 0) {
+      ctx.save();
+      ctx.translate(x, y);
+      roundRect(-92, -60, 184, 215, 14, "#64748b", "#0f172a", 4);
+      // Hazard stripe + ridges
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(-90, -14, 180, 16);
+      ctx.fillStyle = "#111";
+      for (let sx = -86; sx < 84; sx += 24) ctx.fillRect(sx, -14, 12, 16);
+      // Open top rim
+      ctx.fillStyle = "#1e293b"; ctx.beginPath(); ctx.ellipse(0, -56, 86, 22, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 4; ctx.stroke();
+      // Text
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 22px sans-serif"; ctx.fillText("FIREPROOF", 0, 62);
+      ctx.font = "800 17px 'Leelawadee UI', sans-serif"; ctx.fillText("ធុងការពារភ្លើង", 0, 92);
+      ctx.textAlign = "left";
+
+      if (smoking > 0.05) {
+        for (let i = 0; i < 12; i++) {
+          const r = ((t * 68 + i * 24) % 130) * smoking;
+          ctx.fillStyle = `rgba(203, 213, 225, ${0.55 * (1 - r / 135)})`;
+          ctx.beginPath(); ctx.arc(Math.sin(t * 3 + i) * 42, -62 - r, 22 + r * 0.28, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    // Yellow & Black Handheld Thermal Imaging Camera (from Reference Video!)
+    function drawThermalCamera(x, y, targetX, targetY) {
+      ctx.save();
+      // Target highlight box & cone
+      ctx.fillStyle = "rgba(251, 146, 60, 0.22)";
+      ctx.beginPath(); ctx.moveTo(x + 48, y - 34); ctx.lineTo(targetX - 45, targetY - 52); ctx.lineTo(targetX - 45, targetY + 52); ctx.closePath(); ctx.fill();
+      roundRect(targetX - 48, targetY - 54, 96, 108, 8, "rgba(239, 68, 68, 0.2)", "#facc15", 3.5);
+      ctx.fillStyle = "#fef08a"; ctx.font = "900 15px Consolas, monospace"; ctx.fillText("74°C HOT", targetX - 38, targetY - 62);
+
+      // Camera body
+      roundRect(x - 36, y - 78, 82, 92, 10, "#eab308", "#0f172a", 3.5);
+      roundRect(x - 24, y - 66, 58, 52, 6, "#1e1b4b", "#0f172a", 2.5);
+      // Thermal heat signature on screen
+      const hg = ctx.createRadialGradient(x + 5, y - 40, 4, x + 5, y - 40, 24);
+      hg.addColorStop(0, "#fef08a"); hg.addColorStop(0.5, "#ef4444"); hg.addColorStop(1, "#3b82f6");
+      ctx.fillStyle = hg; ctx.fillRect(x - 21, y - 63, 52, 46);
+      // Grip
+      roundRect(x - 16, y + 12, 34, 58, 8, "#1e293b", "#0f172a", 3);
+      ctx.restore();
+    }
+
+    // 3-STAR LEVEL COMPLETE HOLOGRAPHIC POPUP (Matching Reference Video!)
+    function drawLevelCompleteHUD(p, title = "LEVEL COMPLETE", score = "10,000", bonus = "+500", badges = ["L1: SEE IT", "L2: WRITE IT", "L3: ZOOM IN"]) {
+      const pop = seg(p, 0, 0.22);
+      ctx.save();
+      ctx.globalAlpha = pop;
+      roundRect(350, 118, 580, 438, 20, "rgba(12, 26, 46, 0.92)", "#38bdf8", 3.5);
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 32px sans-serif";
+      ctx.fillText(title, W / 2, 174);
+
+      // 3 Golden Stars popping one by one!
+      [0.16, 0.34, 0.52].forEach((st, i) => {
+        const sp = seg(p, st, st + 0.14);
+        const sx = W / 2 + (i - 1) * 76, sy = 224;
+        ctx.save(); ctx.translate(sx, sy); ctx.scale(sp, sp);
+        ctx.fillStyle = "#facc15"; ctx.strokeStyle = "#b45309"; ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (let k = 0; k < 10; k++) {
+          const r = k % 2 === 0 ? 30 : 13, a = -Math.PI / 2 + k * Math.PI / 5;
+          if (k === 0) ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+      });
+
+      ctx.fillStyle = "#fde047"; ctx.font = "900 22px Consolas, monospace";
+      ctx.fillText(`FINAL SCORE: ${score}`, W / 2, 294);
+      ctx.fillStyle = "#34d399"; ctx.font = "800 17px sans-serif";
+      ctx.fillText(`ACADEMY POINTS: ${bonus}`, W / 2, 326);
+
+      // 3 Circular Check Badges
+      badges.forEach((b, i) => {
+        const bx = W / 2 + (i - 1) * 162, by = 392;
+        ctx.beginPath(); ctx.arc(bx, by, 30, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(16, 185, 129, 0.2)"; ctx.fill();
+        ctx.strokeStyle = "#34d399"; ctx.lineWidth = 3.5; ctx.stroke();
+        ctx.fillStyle = "#34d399"; ctx.font = "900 24px sans-serif"; ctx.fillText("✓", bx, by + 9);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "800 12px sans-serif"; ctx.fillText(b, bx, by + 48);
+      });
+
+      // Yellow CONTINUE button + VR Hand tapping it!
+      const tap = seg(p, 0.72, 0.92);
+      roundRect(W / 2 - 110, 468, 220, 52, 12, tap > 0.7 ? "#fde047" : "#f59e0b", "#0f172a", 3);
+      ctx.fillStyle = "#0f172a"; ctx.font = "900 21px sans-serif"; ctx.fillText("CONTINUE", W / 2, 502);
+      ctx.textAlign = "left";
+      ctx.restore();
+
+      if (p > 0.62) drawVRHand(lerp(820, 690, tap), lerp(670, 540, tap), 1, -0.25, false);
+    }
+
+    // Small props
+    function drawBattery(x, y, hot = 0) {
+      ctx.save(); ctx.translate(x, y);
+      roundRect(-28, -16, 56, 32, 6, hot > 0.5 ? "#dc2626" : "#334155", "#0f172a", 2.5);
+      ctx.fillStyle = "#fef08a"; ctx.font = "900 11px sans-serif"; ctx.fillText("Li-Ion", -19, 4);
+      ctx.restore();
+    }
+    function drawLPG(x, y, hot = false) {
+      ctx.save(); ctx.translate(x, y);
+      roundRect(-24, -38, 48, 70, 12, hot ? "#dc2626" : "#94a3b8", "#0f172a", 3);
+      roundRect(-12, -50, 24, 14, 3, "#475569", "#0f172a", 2.5);
+      ctx.fillStyle = hot ? "#fef08a" : "#0f172a"; ctx.font = "900 13px sans-serif"; ctx.fillText("LPG", -14, 5);
+      ctx.restore();
+    }
+    function drawLeadAcid(x, y) {
+      ctx.save(); ctx.translate(x, y);
+      roundRect(-34, -24, 68, 48, 6, "#1f2937", "#0f172a", 3);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(-22, -31, 12, 8); ctx.fillRect(10, -31, 12, 8);
+      ctx.fillStyle = "#facc15"; ctx.font = "900 11px sans-serif"; ctx.fillText("Pb-Acid", -24, 5);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // SCENE DISPATCHER (ALL 33 VOICE-SYNCED SCENES ACROSS 4 MODES!)
+    // =========================================================================
+    const GAMA_IONS = Array.from({ length: 34 }, (_, i) => ({
+      id: i, a: (i / 34) * Math.PI * 2, r: 28 + ((i * 31) % 135),
+      kind: i % 3 === 0 ? "Li⁺" : i % 3 === 1 ? "O₂" : "PF₅"
+    }));
+
+    function drawScene(beat, p, t) {
+      const sc = beat.scene;
+
+      // ---------- VIDEO 1: MAIN CAMPAIGN ----------
+      if (sc === "c_intro") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "34°C", workerWave: true });
+        drawReactorChamber(610, 415, p, t, true, 0);
+        drawLeadAcid(405, 485);
+        drawLPG(805, 468, false);
+        drawVRHand(290, 620 + Math.sin(t * 3) * 8, -1, 0.2, false);
+        drawVRHand(920, 610 + Math.cos(t * 3) * 8, 1, -0.2, false);
+      } else if (sc === "c_l1_chamber") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", workerWave: true });
+        const pull = seg(p, 0.2, 0.6);
+        drawReactorChamber(610, 415, p, t, p > 0.35, pull);
+        drawLeadAcid(405, 485);
+        drawLPG(805, 468, false);
+        drawVRHand(lerp(880, 775, pull), lerp(520, 430, pull), 1, -0.35, false);
+        drawVRHand(280, 620, -1, 0.25, false);
+      } else if (sc === "c_l1_thermal") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        drawLPG(430, 470, true);
+        drawThermalCamera(265, 510, 430, 465);
+        drawFireproofDrum(745, 488, seg(p, 0.55, 1.0), t);
+        const dropP = seg(p, 0.25, 0.65);
+        if (dropP < 0.98) {
+          const bx = lerp(540, 745, dropP), by = lerp(340, 425, dropP) - Math.sin(dropP * Math.PI) * 55;
+          drawBattery(bx, by, 1);
+          // Tongs gripping battery
+          ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.moveTo(bx + 150, by + 95); ctx.lineTo(bx + 20, by - 6); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bx + 150, by + 110); ctx.lineTo(bx + 20, by + 10); ctx.stroke();
+          drawVRHand(bx + 170, by + 115, 1, -0.45, true);
+        } else {
+          drawVRHand(925, 580, 1, -0.3, true);
+        }
+        drawVRHand(265, 610, -1, 0.1, true);
+      } else if (sc === "c_s2_sniffer") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "36°C" });
+        drawLeadAcid(455, 495);
+        drawLPG(650, 485, true);
+        // Acid bubbles on steel + Acoustic Sniffer waves!
+        for (let i = 0; i < 6; i++) {
+          ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(430 + i * 12, 475 - ((t * 45 + i * 14) % 65), 6, 0, Math.PI * 2); ctx.stroke();
+          const r = ((t * 95 + i * 28) % 115);
+          ctx.strokeStyle = `rgba(34,211,238,${1 - r / 115})`; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.arc(650, 465, r, 0, Math.PI * 2); ctx.stroke();
+        }
+        // Sniffer Wand in left hand
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 7;
+        ctx.beginPath(); ctx.moveTo(310, 560); ctx.lineTo(540 + Math.sin(t * 5) * 28, 460); ctx.stroke();
+        ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(540 + Math.sin(t * 5) * 28, 460, 11, 0, Math.PI * 2); ctx.fill();
+        drawVRHand(295, 590, -1, 0.35, false);
+        drawVRHand(960, 590, 1, -0.25, false);
+      } else if (sc === "c_l2_console" || sc === "c_l2_rule") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        drawReactorChamber(560, 325, p, t, false, 0.6);
+        // Futuristic Cyan Equation Console + Balance Meter (Exact Trailer Layout!)
+        const bal = sc === "c_l2_rule" ? 1 : seg(p, 0.35, 0.78);
+        roundRect(245, 425, 790, 220, 16, "#1e293b", "#0f172a", 4);
+        // Equation Tiles
+        const tiles = sc === "c_l2_rule"
+          ? ["PF₅", "+", "H₂O", "→", "POF₃", "+", "2 HF"]
+          : ["LiPF₆", "→", "LiF", "+", "PF₅"];
+        const startX = sc === "c_l2_rule" ? 275 : 320;
+        const stepW = sc === "c_l2_rule" ? 102 : 126;
+        tiles.forEach((tk, i) => {
+          const isOp = tk === "+" || tk === "→";
+          roundRect(startX + i * stepW, 452, isOp ? 54 : 92, 66, 10, isOp ? "#334155" : "#06b6d4", "#0f172a", 3);
+          ctx.fillStyle = "#fff"; ctx.font = "900 22px Consolas, monospace"; ctx.textAlign = "center";
+          ctx.fillText(tk, startX + i * stepW + (isOp ? 27 : 46), 494);
+          ctx.textAlign = "left";
+        });
+        // 3 Golden Rotary Dials underneath!
+        [435, 640, 845].forEach((dx, i) => {
+          ctx.save(); ctx.translate(dx, 578); ctx.rotate(bal * 2.4 + i);
+          ctx.fillStyle = "#d97706"; ctx.beginPath(); ctx.arc(0, 0, 38, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 4; ctx.stroke();
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -32); ctx.stroke();
+          ctx.restore();
+        });
+        // Glowing Green BALANCE METER screen on right!
+        roundRect(745, 220, 240, 175, 12, "rgba(6, 78, 59, 0.9)", "#34d399", 3.5);
+        ctx.fillStyle = "#a7f3d0"; ctx.font = "900 15px sans-serif"; ctx.fillText("BALANCE METER", 796, 250);
+        for (let i = 0; i < 8; i++) {
+          const h = (25 + Math.sin(i * 0.8) * 32) * bal + 14;
+          ctx.fillStyle = bal > 0.85 ? "#34d399" : "#fbbf24";
+          ctx.fillRect(772 + i * 24, 368 - h, 16, h);
+        }
+        if (sc === "c_l2_rule") {
+          roundRect(265, 245, 455, 86, 14, "rgba(127, 29, 29, 0.95)", "#fb7185", 3.5);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 19px sans-serif";
+          ctx.fillText("⚠ COUNTERMEASURE UNLOCKED!", 328, 282);
+          ctx.fillStyle = "#fff"; ctx.font = "800 16px sans-serif";
+          ctx.fillText("NEVER THROW WATER ON LI-ION FUMES!", 320, 312);
+        }
+        drawVRHand(425, 610 - Math.sin(t * 6) * 8, -1, 0.15, false);
+        drawVRHand(845, 610 + Math.sin(t * 6) * 8, 1, -0.15, false);
+      } else if (sc === "c_s4_monsoon") {
+        drawCelShadedYard(t, { mood: "rain", tempText: "27°C" });
+        ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.beginPath(); ctx.ellipse(420, 560, 125, 28, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#bae6fd"; ctx.font = "900 14px sans-serif"; ctx.fillText("RAINWATER PUDDLE!", 350, 598);
+        drawFireproofDrum(775, 490, 0.3, t);
+        const mv = seg(p, 0.2, 0.78);
+        if (mv < 0.98) drawBattery(lerp(420, 775, mv), lerp(530, 420, mv) - Math.sin(mv * Math.PI) * 125, 1 - mv);
+        drawVRHand(lerp(560, 895, mv), lerp(580, 515, mv), 1, -0.35, true);
+      } else if (sc === "c_l3_lens" || sc === "c_l3_break") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        const broken = sc === "c_l3_break" && p > 0.42;
+        const slow = sc === "c_l3_break" ? 0.18 : 1.0;
+        // Giant Magnifying Lens Center!
+        const cx = 640, cy = 355, R = 212;
+        // Handle
+        ctx.strokeStyle = "#334155"; ctx.lineWidth = 26; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(cx - 140, cy + 150); ctx.lineTo(cx - 265, cy + 275); ctx.stroke();
+        // Lens interior
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        const lg = ctx.createRadialGradient(cx, cy, 20, cx, cy, R);
+        lg.addColorStop(0, broken ? "rgba(6,78,59,0.95)" : "rgba(30,58,138,0.92)");
+        lg.addColorStop(1, "rgba(10,18,32,0.96)");
+        ctx.fillStyle = lg; ctx.fill(); ctx.strokeStyle = broken ? "#34d399" : "#38bdf8"; ctx.lineWidth = 10; ctx.stroke(); ctx.clip();
+
+        // Separator Patch + O2 Blanket when breaking the chain reaction!
+        if (sc === "c_l3_break") {
+          const pp = seg(p, 0.2, 0.55);
+          roundRect(cx - 10, cy - 120, 20, 240 * pp, 6, "#34d399", "#a7f3d0", 2);
+        }
+        GAMA_IONS.forEach(ion => {
+          const st = t * slow;
+          let ix = cx + Math.cos(ion.a + st * 2.2) * ion.r;
+          let iy = cy + Math.sin(ion.a * 1.4 + st * 2.6) * ion.r * 0.82;
+          if (broken && ion.kind === "O₂") ix += 70;
+          if (broken && ion.kind === "Li⁺" && ix > cx - 18) ix = cx - 35 - (ion.id % 50);
+          const col = ion.kind === "Li⁺" ? (broken ? "#34d399" : "#ef4444") : ion.kind === "O₂" ? "#38bdf8" : "#22c55e";
+          ctx.beginPath(); ctx.arc(ix, iy, 18, 0, Math.PI * 2);
+          ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = "#fff"; ctx.font = "900 12px sans-serif"; ctx.textAlign = "center";
+          ctx.fillText(ion.kind, ix, iy + 4); ctx.textAlign = "left";
+        });
+        ctx.restore();
+        drawVRHand(395, 620, -1, 0.45, false);
+        // Bottom HUD corners matching Reference Trailer!
+        roundRect(24, 576, 215, 36, 8, "rgba(127,29,29,0.9)", "#fb7185", 2);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 14px sans-serif";
+        ctx.fillText(broken ? "✓ REACTION COOLED" : "HEAT EMERGENCY!", 42, 600);
+        roundRect(1080, 576, 170, 36, 8, "rgba(15,23,36,0.9)", "#22d3ee", 2);
+        ctx.fillStyle = "#22d3ee"; ctx.font = "900 14px Consolas, monospace"; ctx.fillText("STATION-01", 1118, 600);
+      } else if (sc === "c_s6_crisis") {
+        drawCelShadedYard(t, { mood: "heatwave", tempText: "38°C", workerWave: true });
+        roundRect(380, 265, 450, 225, 14, "rgba(15,23,36,0.92)", "#fb7185", 4);
+        for (let i = 0; i < 3; i++) {
+          const r = ((t * 105 + i * 48) % 155);
+          ctx.strokeStyle = `rgba(251,113,133,${0.85 * (1 - r / 155)})`; ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.arc(485, 385, r, 0, Math.PI * 2); ctx.stroke();
+        }
+        drawBattery(485, 385, 1); drawBattery(595, 385, 0.7); drawLPG(715, 390, true); drawLPG(785, 390, true);
+        drawVRHand(280, 610, -1, 0.2, true); drawVRHand(960, 610, 1, -0.2, true);
+      } else if (sc === "c_s6_truck") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true });
+        drawFireproofDrum(520, 488, 0.85, t);
+        // Licensed E-Waste Collection Truck driving smoothly in!
+        const tx = lerp(1320, 775, seg(p, 0.12, 0.72));
+        roundRect(tx, 345, 290, 175, 14, "#065f46", "#0f172a", 4);
+        roundRect(tx - 92, 400, 96, 120, 12, "#ecfdf5", "#0f172a", 3.5);
+        roundRect(tx - 78, 416, 54, 42, 6, "#38bdf8", "#0f172a", 2);
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(tx - 40, 526, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(tx + 220, 526, 28, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fde047"; ctx.font = "900 19px sans-serif"; ctx.fillText("LICENSED E-WASTE", tx + 44, 420);
+        ctx.fillStyle = "#d1fae5"; ctx.fillText("COLLECTION TRUCK", tx + 44, 448);
+      } else if (sc === "c_complete") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true });
+        drawFireproofDrum(640, 505, 0.4, t);
+        drawLevelCompleteHUD(p, "LEVEL COMPLETE", "10,000", "+500", ["L1: SEE IT 100%", "L2: WRITE IT 100%", "L3: ZOOM IN 100%"]);
+
+      // ---------- VIDEO 2: CRISIS MODE ----------
+      } else if (sc === "k_layouts") {
+        drawCelShadedYard(t, { mood: "heatwave", tempText: "38°C" });
+        roundRect(245, 130, 790, 390, 18, "rgba(12,18,28,0.94)", "#fb7185", 4);
+        const sel = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
+        [
+          { n: "1. STANDARD", s: "1 Hotspot • 1 LPG", c: "#34d399" },
+          { n: "2. 38°C HEATWAVE", s: "2 Hotspots • Tight Rack", c: "#f59e0b" },
+          { n: "3. PACKED YARD", s: "Kampong Speu Challenge!", c: "#fb7185" }
+        ].forEach((card, i) => {
+          const cx = 285 + i * 245, act = i === sel;
+          roundRect(cx, 185, 222, 265, 14, act ? "rgba(251,113,133,0.22)" : "#172233", act ? card.c : "#334155", act ? 4 : 2);
+          ctx.fillStyle = card.c; ctx.font = "900 17px sans-serif"; ctx.fillText(card.n, cx + 18, 224);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 13px sans-serif"; ctx.fillText(card.s, cx + 18, 250);
+          for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) {
+            const hot = (r === 0 && k === 1) || (i >= 1 && r === 1 && k === 0) || (i === 2 && r === 0 && k === 2);
+            roundRect(cx + 22 + k * 60, 285 + r * 54, 48, 38, 6, hot ? "#dc2626" : "#334155", "#0f172a", 2);
+          }
+        });
+      } else if (sc === "k_spread" || sc === "k_retry") {
+        drawCelShadedYard(t, { mood: "heatwave", tempText: sc === "k_retry" ? "72°C" : "58°C" });
+        roundRect(330, 165, 620, 305, 16, "rgba(15,23,36,0.94)", "#fb7185", 4);
+        const sp = sc === "k_retry" ? 1 : p;
+        for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) {
+          const heat = clamp((k === 0 && r === 0 ? 1 : 0.25 + sp * 0.85), 0, 1);
+          const bx = 370 + k * 190, by = 205 + r * 125;
+          roundRect(bx, by, 165, 102, 10, heat > 0.7 ? "rgba(220,38,38,0.45)" : "rgba(245,158,11,0.35)", heat > 0.7 ? "#fb7185" : "#fbbf24", 2.5);
+          if (k === 2) drawLPG(bx + 82, by + 58, heat > 0.65); else drawBattery(bx + 82, by + 56, heat);
+          ctx.fillStyle = "#fff"; ctx.font = "900 13px Consolas, monospace"; ctx.fillText(`${Math.round(38 + heat * 50)}°C`, bx + 12, by + 24);
+        }
+        if (sc === "k_retry") {
+          for (let i = 0; i < 12; i++) {
+            const a = i * 0.52 + t * 4, r = 20 + ((t * 85 + i * 16) % 105);
+            ctx.fillStyle = `rgba(249,115,22,${0.55 * (1 - r / 115)})`;
+            ctx.beginPath(); ctx.arc(835 + Math.cos(a) * r, 315 + Math.sin(a) * r * 0.6, 20, 0, Math.PI * 2); ctx.fill();
+          }
+          roundRect(450, 495, 380, 62, 14, "#0f172a", "#22d3ee", 3.5);
+          ctx.fillStyle = "#22d3ee"; ctx.font = "900 22px sans-serif"; ctx.fillText("↺ 1-CLICK INSTANT RETRY", 502, 535);
+        }
+      } else if (sc === "k_move1" || sc === "k_move2" || sc === "k_move3") {
+        drawCelShadedYard(t, { mood: sc === "k_move3" && p > 0.6 ? "bright" : "heatwave", tempText: sc === "k_move3" ? "33°C" : "38°C" });
+        drawFireproofDrum(775, 490, sc === "k_move1" ? seg(p, 0.55, 1) : 0.35, t);
+        roundRect(350, 265, 340, 210, 14, "rgba(15,23,36,0.92)", sc === "k_move3" ? "#34d399" : "#f59e0b", 3.5);
+        drawBattery(485, 385, sc === "k_move3" ? 0 : 0.55);
+        if (sc === "k_move1") {
+          const mv = seg(p, 0.15, 0.72);
+          drawThermalCamera(220, 490, 410, 385);
+          if (mv < 0.98) drawBattery(lerp(410, 775, mv), lerp(385, 420, mv) - Math.sin(mv * Math.PI) * 105, 1);
+          drawVRHand(lerp(520, 880, mv), lerp(520, 480, mv), 1, -0.35, true);
+        } else if (sc === "k_move2") {
+          const mv = seg(p, 0.15, 0.8);
+          drawLPG(lerp(615, 1135, mv), lerp(385, 435, mv) - Math.sin(mv * Math.PI) * 115, mv < 0.7);
+          drawVRHand(lerp(650, 1080, mv), lerp(530, 520, mv), 1, -0.25, true);
+        } else {
+          const dp = seg(p, 0.15, 0.75);
+          roundRect(535, lerp(215, 290, dp), 22, 165, 5, "#e2e8f0", "#0f172a", 3);
+          ctx.fillStyle = "#34d399"; ctx.font = "900 18px sans-serif"; ctx.fillText("FIREBREAK LOCKED (k → 0)", 400, 246);
+          drawVRHand(635, lerp(340, 440, dp), 1, -0.3, true);
+        }
+      } else if (sc === "k_win") {
+        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true });
+        drawLevelCompleteHUD(p, "GOLD RESCUE MEDAL!", "0:34 LEFT", "+750", ["HOTSPOT ISOLATED", "FUEL BRIDGE CUT", "FIREBREAK SET"]);
+
+      // ---------- VIDEO 3: CLASSROOM CO-OP ----------
+      } else if (sc.startsWith("cl_")) {
+        // Cel-Shaded Cambodian Classroom!
+        const wall = ctx.createLinearGradient(0, 0, 0, 470);
+        wall.addColorStop(0, "#1e293b"); wall.addColorStop(1, "#334155");
+        ctx.fillStyle = wall; ctx.fillRect(0, 0, W, 485);
+        ctx.fillStyle = "#182230"; ctx.fillRect(0, 485, W, H - 485);
+        // Chalkboard Left
+        roundRect(36, 94, 295, 200, 10, "#14532d", "#92400e", 6);
+        ctx.fillStyle = "#fef08a"; ctx.font = "900 15px sans-serif"; ctx.fillText("CLASSROOM LAB", 62, 132);
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "700 14px Consolas, monospace";
+        ctx.fillText("Fe + H₂SO₄ → FeSO₄ + H₂", 60, 170);
+        ctx.fillText("1 Meta Quest • 30 Students", 60, 212);
+        ctx.fillText("100% Offline • KH + EN", 60, 246);
+
+        // Giant Mirrored Projector Screen!
+        roundRect(375, 92, 600, 315, 12, "#0b1320", "#cbd5e1", 5);
+        ctx.fillStyle = "#1e293b"; ctx.fillRect(380, 97, 590, 30);
+        ctx.fillStyle = "#22d3ee"; ctx.font = "900 12px sans-serif";
+        ctx.fillText("MIRRORED META QUEST SCREEN  •  KHMER + ENGLISH SUBTITLES", 402, 117);
+
+        const frozen = sc === "cl_freeze";
+        const sorted = sc === "cl_callout" && p > 0.55 || sc === "cl_bonus" || sc === "cl_rotate";
+        if (sc === "cl_bonus" || sc === "cl_rotate") {
+          roundRect(435, 145, 480, 235, 14, "#172233", "#34d399", 3);
+          ctx.fillStyle = "#34d399"; ctx.font = "900 24px sans-serif"; ctx.fillText("★ CLASS BONUS +500!", 536, 195);
+          ctx.fillStyle = "#e2e8f0"; ctx.font = "700 16px sans-serif";
+          ctx.fillText("✓ Hazard: Cracked Lead-Acid Battery", 480, 242);
+          ctx.fillText("✓ Safe Action: Acid-Proof Plastic Tray!", 480, 276);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 16px sans-serif";
+          ctx.fillText("↻ NEXT STUDENT • 6-MIN ROTATION", 480, 332);
+        } else {
+          ctx.fillStyle = "#1e3a5f"; ctx.fillRect(390, 134, 570, 260);
+          roundRect(765, 275, 165, 92, 8, "#312e81", sorted ? "#34d399" : "#a78bfa", 3);
+          ctx.fillStyle = "#fff"; ctx.font = "900 13px sans-serif"; ctx.fillText("ACID-PROOF TRAY", 786, 326);
+          ctx.fillStyle = "#64748b"; ctx.fillRect(465, 328, 145, 16);
+          const mv = sc === "cl_callout" ? seg(p, 0.35, 0.72) : 0;
+          drawLeadAcid(lerp(530, 845, mv), lerp(300, 290, mv) - Math.sin(mv * Math.PI) * 75);
+          const bt = frozen ? 1 : t;
+          if (!sorted) {
+            for (let i = 0; i < 7; i++) {
+              ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5;
+              ctx.beginPath(); ctx.arc(495 + i * 16, 305 - ((bt * 42 + i * 16) % 90), 6, 0, Math.PI * 2); ctx.stroke();
+            }
+          }
+          if (frozen) {
+            roundRect(530, 192, 295, 64, 10, "rgba(15,23,36,0.95)", "#f59e0b", 3);
+            ctx.fillStyle = "#fde047"; ctx.font = "900 20px sans-serif"; ctx.fillText("⏸ FROZEN BY TEACHER", 560, 224);
+            ctx.fillStyle = "#fff"; ctx.font = "700 13px sans-serif"; ctx.fillText("Class: What gas are these bubbles?", 565, 245);
+          }
+        }
+
+        // Teacher Control Tablet Overlay
+        if (sc === "cl_tablet" || sc === "cl_freeze") {
+          roundRect(1005, 118, 242, 248, 12, "rgba(15,23,36,0.96)", "#a78bfa", 3);
+          ctx.fillStyle = "#c4b5fd"; ctx.font = "900 13px sans-serif"; ctx.fillText("TEACHER TABLET", 1062, 148);
+          ["▶ Jump: Shift 1–6", "⏸ Freeze Reaction", "🌐 Khmer + EN Caps", "↺ Instant Rewind"].forEach((lbl, i) => {
+            const lit = (i === 1 && frozen) || (i === 0 && !frozen);
+            roundRect(1022, 166 + i * 46, 208, 36, 8, lit ? "#6d28d9" : "#1e293b", lit ? "#ddd6fe" : "#475569", 2);
+            ctx.fillStyle = "#fff"; ctx.font = "800 13px sans-serif"; ctx.fillText(lbl, 1038, 189 + i * 46);
+          });
+        }
+
+        // Seated Classmates holding 1-Page Safety Manuals!
+        const cheer = sc === "cl_manual" || sc === "cl_callout" || sc === "cl_bonus";
+        [455, 635, 815, 995].forEach((sx, idx) => {
+          const cols = ["#0ea5e9", "#10b981", "#f59e0b", "#ec4899"];
+          const bounce = cheer ? Math.abs(Math.sin(t * 8 + idx)) * 9 : 0;
+          roundRect(sx - 48, 578, 96, 56, 6, "#475569", "#0f172a", 2.5);
+          roundRect(sx - 24, 518 - bounce, 48, 60, 12, cols[idx], "#0f172a", 2.5);
+          ctx.fillStyle = "#e2a679"; ctx.beginPath(); ctx.arc(sx, 496 - bounce, 20, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // 1-Page Yellow Safety Manual held up!
+          roundRect(sx + 20, (cheer ? 465 : 515) - bounce, 30, 36, 4, "#fef08a", "#d97706", 2.5);
+        });
+        // Student at front with Quest (Rotating to Student 2 in cl_rotate!)
+        const rx = sc === "cl_rotate" ? lerp(230, 140, p) : 230;
+        roundRect(rx - 28, 458, 56, 118, 14, "#0284c7", "#0f172a", 3);
+        ctx.fillStyle = "#e2a679"; ctx.beginPath(); ctx.arc(rx, 434, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (!(sc === "cl_rotate" && p > 0.45)) roundRect(rx - 6, 422, 34, 20, 6, "#f8fafc", "#22d3ee", 2.5);
+        if (sc === "cl_rotate") {
+          const nx = lerp(60, 250, p);
+          roundRect(nx - 26, 462, 52, 114, 14, "#db2777", "#0f172a", 3);
+          ctx.fillStyle = "#e2a679"; ctx.beginPath(); ctx.arc(nx, 438, 24, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (p > 0.55) roundRect(nx - 6, 426, 34, 20, 6, "#f8fafc", "#22d3ee", 2.5);
+        }
+
+      // ---------- VIDEO 4: ARCADE MODE ----------
+      } else {
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", workerClap: sc === "a_board" || sc === "a_save" });
+        // Arcade Top-Left / Top-Right HUD Strip
+        const score = sc === "a_start" ? "0200" : sc === "a_scan" ? "1400" : sc === "a_combo" ? "3200" : sc === "a_strike" ? "3200" : sc === "a_hotspot" ? "3850" : "4850";
+        const streak = sc === "a_combo" ? "x5!" : sc === "a_strike" ? "x1" : "x3";
+        const hearts = (sc === "a_strike" || sc === "a_hotspot" || sc === "a_save" || sc === "a_board") ? "♥♥✕" : "♥♥♥";
+        roundRect(24, 22, 290, 64, 10, "rgba(12,18,28,0.92)", "#f59e0b", 2.5);
+        ctx.fillStyle = "#34d399"; ctx.font = "900 22px Consolas, monospace"; ctx.fillText(`PTS ${score}`, 42, 52);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 18px sans-serif"; ctx.fillText(`${streak}   ${hearts}`, 42, 76);
+
+        if (sc === "a_board") {
+          drawLevelCompleteHUD(p, "MASTER REACTOR TECH!", "4,850", "#1 CLASS RANK", ["x5 TOP STREAK", "HERO SAND SAVE", "LOCAL BOARD #1"]);
+        } else {
+          // Conveyor Belt & Fireproof Drum
+          roundRect(330, 448, 370, 74, 10, "#1e293b", "#0f172a", 3.5);
+          for (let i = 0; i < 8; i++) {
+            const cx = 352 + ((i * 44 + t * 115) % 330);
+            ctx.fillStyle = "#64748b"; ctx.beginPath(); ctx.arc(cx, 468, 7, 0, Math.PI * 2); ctx.fill();
+          }
+          drawFireproofDrum(775, 490, sc === "a_save" ? 0.9 : 0.15, t);
+
+          if (sc === "a_scan") {
+            drawBattery(485, 425, 1);
+            drawThermalCamera(255, 510, 485, 425);
+          } else if (sc === "a_combo") {
+            const b = Math.sin(t * 12) * 8;
+            roundRect(450, 185 + b, 375, 76, 14, "#78350f", "#fde047", 4);
+            ctx.fillStyle = "#fef08a"; ctx.font = "900 32px sans-serif"; ctx.fillText("★ x5 COMBO STREAK!", 482, 234 + b);
+            drawLPG(lerp(460, 1130, p), lerp(420, 430, p) - Math.sin(p * Math.PI) * 120, true);
+          } else if (sc === "a_strike") {
+            roundRect(445, 195, 390, 74, 14, "#7f1d1d", "#fb7185", 4);
+            ctx.fillStyle = "#fecdd3"; ctx.font = "900 24px sans-serif"; ctx.fillText("✕ STRIKE 1/3 • STREAK RESET!", 474, 240);
+            for (let i = 0; i < 6; i++) {
+              ctx.fillStyle = "rgba(226,232,240,0.45)";
+              ctx.beginPath(); ctx.arc(925 + i * 8, 390 - p * 85 - i * 8, 22, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (sc === "a_hotspot" || sc === "a_save") {
+            const mv = sc === "a_save" ? 1 : seg(p, 0.25, 0.85);
+            if (mv < 0.98) drawBattery(lerp(465, 775, mv), lerp(425, 420, mv) - Math.sin(mv * Math.PI) * 125, 1);
+            if (sc === "a_save") {
+              roundRect(455, 185, 370, 70, 14, "#064e3b", "#34d399", 4);
+              ctx.fillStyle = "#fde047"; ctx.font = "900 28px sans-serif"; ctx.fillText("★ +1,000 HERO SAVE!", 490, 230);
+            }
+            drawVRHand(lerp(565, 895, mv), lerp(560, 505, mv), 1, -0.35, true);
+          } else {
+            drawBattery(440 + (t * 45) % 180, 425, 0.8);
+            drawVRHand(310, 610, -1, 0.2, false); drawVRHand(950, 610, 1, -0.2, false);
+          }
+        }
+      }
+
+      // Draw crisp Top Trailer Banner on EVERY frame!
+      drawTopBanner(beat.banner, beat.subBanner, beat.banner.includes("EMERGENCY") || beat.banner.includes("STRIKE"));
+    }
+
+    // =========================================================================
+    // MASTER SYNCED PLAYBACK ENGINE (VOICE-DRIVEN, NEVER CUTS OFF!)
+    // =========================================================================
+    function getVideo() { return VIDEOS[currentVidId]; }
+
+    function buildChaptersUI() {
+      const v = getVideo();
+      chapterList.innerHTML = "";
+      v.beats.forEach((b, i) => {
+        const btn = document.createElement("button");
+        btn.className = "chap-btn" + (i === beatIdx ? " active" : "");
+        btn.innerHTML = `<div class="chap-num">Beat ${i + 1} • ${b.chap}</div><div class="chap-title">${b.banner}</div><div class="chap-dur">${b.subBanner}</div>`;
+        btn.addEventListener("click", () => jumpToBeat(i, true));
+        chapterList.appendChild(btn);
+      });
+    }
+
+    function syncChapterHighlight() {
+      const btns = Array.from(chapterList.querySelectorAll(".chap-btn"));
+      btns.forEach((b, i) => b.classList.toggle("active", i === beatIdx));
+    }
+
+    function jumpToBeat(idx, autoStart = true) {
+      const v = getVideo();
+      beatIdx = clamp(idx, 0, v.beats.length - 1);
+      beatElapsed = 0;
+      beatSfxFired = {};
+      scrubber.value = String(beatIdx);
+      syncChapterHighlight();
+      if (autoStart) {
+        ensureAudio();
+        startOverlay.classList.add("hidden");
+        isPlaying = true;
+        btnPlayPause.textContent = "⏸ Pause";
+        startBeatVoice(v.beats[beatIdx]);
+      } else {
+        renderSubtitleDOM(v.beats[beatIdx], -1);
+      }
+    }
+
+    function loadVideo(vidId, autoStart = false) {
+      currentVidId = vidId;
+      beatIdx = 0;
+      beatElapsed = 0;
+      beatSfxFired = {};
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const v = getVideo();
+      scrubber.max = String(v.beats.length - 1);
+      scrubber.value = "0";
+      overlayTitle.textContent = v.overlayTitle;
+      overlaySub.textContent = v.overlaySub;
+      playlistBtns.forEach(b => b.classList.toggle("active", b.dataset.vid === vidId));
+      buildChaptersUI();
+      renderSubtitleDOM(v.beats[0], -1);
+
+      if (autoStart) jumpToBeat(0, true);
+      else {
+        isPlaying = false;
+        btnPlayPause.textContent = "▶ Play";
+        startOverlay.classList.remove("hidden");
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastFrameMs) / 1000);
+      lastFrameMs = now;
+      globalT += dt;
+
+      const v = getVideo();
+      const beat = v.beats[beatIdx];
+      const scaledDur = beat.estDur / SPEEDS[speedIdx];
+
+      if (isPlaying) {
+        beatElapsed += dt;
+        const visualP = clamp(beatElapsed / scaledDur, 0, 1);
+        triggerBeatSFX(beat.scene, visualP);
+
+        // Smooth Fallback Karaoke Tracker ONLY if browser voice didn't emit onboundary yet!
+        if (!boundaryActive && !speechFinishedForBeat) {
+          const words = beat.text.split(/\s+/);
+          const estWordIdx = Math.min(words.length - 1, Math.floor((beatElapsed / (scaledDur * 0.88)) * words.length));
+          if (estWordIdx !== activeWordIdx) {
+            activeWordIdx = estWordIdx;
+            renderSubtitleDOM(beat, activeWordIdx);
+          }
+        }
+
+        // Advance to next Beat ONLY when voice finishes (+0.28s natural breath) OR timer completes when Voice OFF!
+        const voiceReadyToAdvance = !voiceEnabled || !("speechSynthesis" in window)
+          ? (beatElapsed >= scaledDur)
+          : (speechFinishedForBeat && beatElapsed - speechEndTimestamp >= 0.28 && beatElapsed >= scaledDur * 0.6)
+            || (beatElapsed >= scaledDur + 4.5); // safety timeout
+
+        if (voiceReadyToAdvance) {
+          if (beatIdx + 1 < v.beats.length) {
+            jumpToBeat(beatIdx + 1, true);
+          } else {
+            stopRecordingIfActive();
+            const nextVid = VIDEO_ORDER.indexOf(currentVidId) + 1;
+            if (autoPlayAll && nextVid < VIDEO_ORDER.length) {
+              loadVideo(VIDEO_ORDER[nextVid], true);
+            } else {
+              isPlaying = false;
+              btnPlayPause.textContent = "↺ Replay";
+            }
+          }
+        }
+      }
+
+      const visualP = clamp(beatElapsed / scaledDur, 0, 1);
+      ctx.clearRect(0, 0, W, H);
+      drawScene(beat, isPlaying ? visualP : 0.45, globalT);
+
+      scrubber.value = String(clamp(beatIdx + visualP * 0.99, 0, v.beats.length - 1));
+      timeLabel.textContent = `Beat ${beatIdx + 1} / ${v.beats.length}`;
+
+      requestAnimationFrame(tick);
+    }
+
+    // =========================================================================
+    // .WEBM EXPORT RECORDER
+    // =========================================================================
+    let recorder = null, recChunks = [];
+    function stopRecordingIfActive() {
+      if (recorder && recorder.state === "recording") {
+        recorder.stop();
+        btnRecord.classList.remove("rec");
+        btnRecord.textContent = "⏺ Export .webm";
+      }
+    }
+
+    btnRecord.addEventListener("click", () => {
+      if (recorder && recorder.state === "recording") { stopRecordingIfActive(); return; }
+      if (!("MediaRecorder" in window) || !canvas.captureStream) { alert("Video export requires Chrome or Edge."); return; }
+      ensureAudio();
+      const tracks = [...canvas.captureStream(30).getVideoTracks()];
+      if (mediaDest && mediaDest.stream) tracks.push(...mediaDest.stream.getAudioTracks());
+      recChunks = [];
+      try { recorder = new MediaRecorder(new MediaStream(tracks), { mimeType: "video/webm;codecs=vp9,opus" }); }
+      catch (e) { recorder = new MediaRecorder(new MediaStream(tracks)); }
+      recorder.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+      recorder.onstop = () => {
+        const blob = new Blob(recChunks, { type: "video/webm" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `Rubbish_Reactor_${currentVidId}.webm`; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      };
+      autoPlayAll = false; btnAutoNext.classList.remove("active"); btnAutoNext.textContent = "🔁 Play All 4: OFF";
+      recorder.start();
+      btnRecord.classList.add("rec"); btnRecord.textContent = "⏹ Stop & Save";
+      jumpToBeat(0, true);
+    });
+
+    // =========================================================================
+    // CONTROLS
+    // =========================================================================
+    playlistBtns.forEach(btn => btn.addEventListener("click", () => { stopRecordingIfActive(); loadVideo(btn.dataset.vid, true); }));
+
+    document.getElementById("btnBigPlay").addEventListener("click", () => jumpToBeat(beatIdx, true));
+    document.getElementById("btnPlayAll").addEventListener("click", () => {
+      autoPlayAll = true; btnAutoNext.classList.add("active"); btnAutoNext.textContent = "🔁 Play All 4: ON";
+      loadVideo("campaign", true);
+    });
+
+    btnPlayPause.addEventListener("click", () => {
+      if (isPlaying) {
+        isPlaying = false; btnPlayPause.textContent = "▶ Play";
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        duckMusic(false);
+      } else {
+        const v = getVideo();
+        jumpToBeat(beatIdx >= v.beats.length - 1 && beatElapsed > 3 ? 0 : beatIdx, true);
+      }
+    });
+
+    btnPrev.addEventListener("click", () => jumpToBeat(beatIdx - 1, true));
+    btnNext.addEventListener("click", () => jumpToBeat(beatIdx + 1, true));
+
+    btnAutoNext.addEventListener("click", () => {
+      autoPlayAll = !autoPlayAll;
+      btnAutoNext.classList.toggle("active", autoPlayAll);
+      btnAutoNext.textContent = autoPlayAll ? "🔁 Play All 4: ON" : "🔁 Play All 4: OFF";
+    });
+
+    btnSpeed.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % SPEEDS.length;
+      btnSpeed.textContent = `Speed: ${SPEEDS[speedIdx].toFixed(2).replace(/0$/, "")}x`;
+    });
+
+    btnSfx.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled; btnSfx.classList.toggle("active", sfxEnabled);
+      btnSfx.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    });
+
+    btnMusic.addEventListener("click", () => {
+      musicEnabled = !musicEnabled; btnMusic.classList.toggle("active", musicEnabled);
+      btnMusic.textContent = musicEnabled ? "🎵 Upbeat Music: ON" : "🔇 Music: OFF";
+      duckMusic(false);
+    });
+
+    btnVoice.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled; btnVoice.classList.toggle("active", voiceEnabled);
+      btnVoice.textContent = voiceEnabled ? "🎙 Female Voice: ON" : "🔇 Voice: OFF";
+      if (!voiceEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+
+    btnSubs.addEventListener("click", () => {
+      subsEnabled = !subsEnabled; btnSubs.classList.toggle("active", subsEnabled);
+      subBox.style.opacity = subsEnabled ? "1" : "0";
+      btnSubs.textContent = subsEnabled ? "💬 Synced Subs: ON" : "💬 Subs: OFF";
+    });
+
+    btnFull.addEventListener("click", () => {
+      const box = document.getElementById("theaterBox");
+      if (!document.fullscreenElement) box.requestFullscreen?.(); else document.exitFullscreen?.();
+    });
+
+    scrubber.addEventListener("change", (e) => jumpToBeat(Math.round(Number(e.target.value)), isPlaying));
+
+    // Boot!
+    loadVideo("campaign", false);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
