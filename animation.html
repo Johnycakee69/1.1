@@ -382,8 +382,8 @@
     <div class="playlist-bar" id="playlistBar">
       <button class="mode-vid-btn active" data-vid="campaign">
         <div class="mv-top"><span class="dot-green">● Video 1 • Main Mode</span><span>Shifts 1–6</span></div>
-        <div class="mv-title">Main Campaign (6 Shifts)</div>
-        <div class="mv-sub">See It (S1–S2) → Write It (S3–S4) → Zoom In (S5) → Crisis (S6)</div>
+        <div class="mv-title">Main Campaign (6 Shifts + Upgrades)</div>
+        <div class="mv-sub">See It → Write It → Zoom In → 5 Yard Upgrades &amp; Shelf Trophies</div>
       </button>
       <button class="mode-vid-btn" data-vid="crisis">
         <div class="mv-top"><span class="dot-red">● Video 2 • Survival</span><span>7 Scenes</span></div>
@@ -467,7 +467,7 @@
 
   <script>
     // =========================================================================
-    // RUBBISH REACTOR v1.1 — CLEAR SHIFT-BASED MOTION STUDIO
+    // RUBBISH REACTOR v1.2 — CLEAR SHIFT-BASED MOTION STUDIO
     // 100% Unified "Shift 1–6" Naming + Visual Callouts + Focus Dimming
     // + Voice-Locked Word-by-Word Karaoke Subtitles + All 4 Game Modes
     // =========================================================================
@@ -480,14 +480,14 @@
       campaign: {
         id: "campaign",
         name: "Video 1: Main Campaign (Shifts 1–6)",
-        overlayTitle: "VIDEO 1: MAIN CAMPAIGN (SHIFTS 1 → 6)",
-        overlaySub: "Follow the full 6-Shift Phnom Penh Yard journey — See It (Shifts 1–2), Write It (Shifts 3–4), Zoom In (Shift 5), and the 38°C Crisis Finale (Shift 6)!",
+        overlayTitle: "VIDEO 1: MAIN CAMPAIGN (6 SHIFTS + REWARDS)",
+        overlaySub: "Watch the Phnom Penh Yard visibly transform across 6 Shifts — unlocking all 5 Yard Safety Upgrades, the Days Safe board, Golden Shelf Trophies & all 4 Modes!",
         beats: [
           {
-            shiftNum: 0, chap: "Intro", banner: "RUBBISH REACTOR v1.2", subBanner: "6 PLAYABLE SHIFTS • PHNOM PENH SORTING YARD",
-            estDur: 4.8, scene: "c_intro",
-            text: "Welcome to Rubbish Reactor! Step into a Phnom Penh sorting yard and master hazardous waste across six exciting VR shifts.",
-            speech: "Welcome to Rubbish Reactor! Step into a Phnom Penh sorting yard and master hazardous waste across six exciting VR shifts."
+            shiftNum: 0, chap: "Intro", banner: "RUBBISH REACTOR v1.2", subBanner: "6 PLAYABLE SHIFTS • TRANSFORM THE PHNOM PENH YARD",
+            estDur: 5.0, scene: "c_intro",
+            text: "Welcome to Rubbish Reactor! Start in an unequipped yard and earn five major safety upgrades across six exciting VR shifts.",
+            speech: "Welcome to Rubbish Reactor! Start in an unequipped yard and earn five major safety upgrades across six exciting VR shifts."
           },
           {
             shiftNum: 1, chap: "Shift 1: See It", banner: "SHIFT 1: HIDDEN HEAT", subBanner: "SEE IT • PULL LEVER TO TEST DAMAGED BATTERY",
@@ -496,64 +496,64 @@
             speech: "Shift one: See It! Pull the red lever to crush a damaged lithium battery and watch it swell, smoke, and spark safely behind glass."
           },
           {
-            shiftNum: 1, chap: "Shift 1: Triage", banner: "SHIFT 1: THERMAL TRIAGE", subBanner: "IR THERMAL CAMERA + TONGS → FIREPROOF DRUM",
-            estDur: 5.5, scene: "c_s1_thermal",
-            text: "Now use your thermal camera to spot hidden hot hazards! Seventy-four degrees hot — grab it with tongs and drop it in the Fireproof drum.",
-            speech: "Now use your thermal camera to spot hidden hot hazards! Seventy-four degrees hot — grab it with tongs and drop it in the Fireproof drum."
+            shiftNum: 1, chap: "S1 Reward #1", banner: "SHIFT 1: TRIAGE → UPGRADE #1!", subBanner: "REWARD: SUN SHADE CANOPY + 3 COLOR-CODED BINS (DAY 01)",
+            estDur: 6.2, scene: "c_s1_thermal",
+            text: "Scan hidden seventy-four degree heat and bin it safely! Shift one reward unlocked: Sun Shade Canopy and three color-coded bins — Day one safe!",
+            speech: "Scan hidden seventy-four degree heat and bin it safely! Shift one reward unlocked: Sun Shade Canopy and three color-coded bins — Day one safe!"
           },
           {
-            shiftNum: 2, chap: "Shift 2: Gas/Acid", banner: "SHIFT 2: ACID, RUST & GAS", subBanner: "SEE IT • ACOUSTIC SNIFFER WAND & DUAL TRIAGE",
-            estDur: 5.6, scene: "c_s2_sniffer",
-            text: "Shift two unlocks the acoustic sniffer! Detect fizzing lead-acid leaks on steel scrap and hissing gas canisters, then separate them safely.",
-            speech: "Shift two unlocks the acoustic sniffer! Detect fizzing lead-acid leaks on steel scrap and hissing gas canisters, then separate them safely."
+            shiftNum: 2, chap: "S2 Reward #2", banner: "SHIFT 2: SNIFFER → UPGRADE #2!", subBanner: "REWARD: ACID-PROOF TRAYS + SHADED GAS RACK (DAY 02)",
+            estDur: 6.2, scene: "c_s2_sniffer",
+            text: "Shift two unlocks the acoustic sniffer to catch acid leaks and hissing gas! Reward unlocked: Acid-Proof Trays and a Shaded Gas Rack — Day two safe!",
+            speech: "Shift two unlocks the acoustic sniffer to catch acid leaks and hissing gas! Reward unlocked: Acid-Proof Trays and a Shaded Gas Rack — Day two safe!"
           },
           {
             shiftNum: 3, chap: "Shift 3: Write It", banner: "SHIFT 3: BATTERY DECODER", subBanner: "WRITE IT • TURN DIALS TO BALANCE EQUATION",
-            estDur: 5.6, scene: "c_s3_console",
+            estDur: 5.4, scene: "c_s3_console",
             text: "Shift three: Write It! Slot glowing chemical tiles and turn the golden dials until the Balance Meter hits one hundred percent.",
             speech: "Shift three: Write It! Slot glowing chemical tiles and turn the golden dials until the Balance Meter hits one hundred percent."
           },
           {
-            shiftNum: 3, chap: "Shift 3: Rule", banner: "SHIFT 3: COUNTERMEASURE", subBanner: "PF₅ + H₂O → POF₃ + 2 HF • SAFETY RULE UNLOCKED",
-            estDur: 5.5, scene: "c_s3_rule",
-            text: "Balancing the equation reveals why water makes battery fumes toxic! You unlock the golden rule: never throw water on lithium fumes.",
-            speech: "Balancing the equation reveals why water makes battery fumes toxic! You unlock the golden rule: never throw water on lithium fumes."
+            shiftNum: 3, chap: "S3 Reward #3", banner: "SHIFT 3: RULE → UPGRADE #3!", subBanner: "REWARD: FIREPROOF SAND DRUM + SAFETY POSTERS (DAY 03)",
+            estDur: 6.4, scene: "c_s3_rule",
+            text: "You unlock the golden rule: never throw water on lithium fumes! Shift three reward: the permanent Fireproof Sand Drum and hazard posters — Day three safe!",
+            speech: "You unlock the golden rule: never throw water on lithium fumes! Shift three reward: the permanent Fireproof Sand Drum and hazard posters — Day three safe!"
           },
           {
-            shiftNum: 4, chap: "Shift 4: Monsoon", banner: "SHIFT 4: MONSOON TRAP", subBanner: "WRITE IT • RAINSTORM TWIST — KEEP BATTERIES DRY!",
-            estDur: 5.4, scene: "c_s4_monsoon",
-            text: "Shift four hits with a sudden Cambodian rainstorm! Apply your Shift three rule — rescue damaged batteries from rainwater into the dry Fireproof drum.",
-            speech: "Shift four hits with a sudden Cambodian rainstorm! Apply your Shift three rule — rescue damaged batteries from rainwater into the dry Fireproof drum."
+            shiftNum: 4, chap: "S4 Reward #4", banner: "SHIFT 4: MONSOON → UPGRADE #4!", subBanner: "REWARD: ROOFED STORAGE BAY + STEEL FIREBREAKS (DAY 04)",
+            estDur: 6.2, scene: "c_s4_monsoon",
+            text: "Shift four brings a sudden rainstorm! Rescue wet batteries dry to unlock Upgrade four: a Weatherproof Roof Bay and Steel Firebreak Dividers — Day four safe!",
+            speech: "Shift four brings a sudden rainstorm! Rescue wet batteries dry to unlock Upgrade four: a Weatherproof Roof Bay and Steel Firebreak Dividers — Day four safe!"
           },
           {
             shiftNum: 5, chap: "Shift 5: Zoom In", banner: "SHIFT 5: INSIDE THE REACTOR", subBanner: "ZOOM IN • LIVE GAMA MOLECULAR SIMULATION",
-            estDur: 5.4, scene: "c_s5_lens",
+            estDur: 5.2, scene: "c_s5_lens",
             text: "Shift five: Zoom In! Hold up the magnifying lens to step inside a live GAMA particle simulation of colliding lithium ions.",
             speech: "Shift five: Zoom In! Hold up the magnifying lens to step inside a live GAMA particle simulation of colliding lithium ions."
           },
           {
-            shiftNum: 5, chap: "Shift 5: Intervene", banner: "SHIFT 5: BREAK THE CHAIN", subBanner: "BULLET-TIME • PATCH SEPARATOR & PUSH O₂ AWAY",
-            estDur: 5.6, scene: "c_s5_break",
-            text: "Slow time, patch the failing separator, and push oxygen away from propane — breaking thermal runaway right at the atomic scale!",
-            speech: "Slow time, patch the failing separator, and push oxygen away from propane — breaking thermal runaway right at the atomic scale!"
+            shiftNum: 5, chap: "S5 Reward #5", banner: "SHIFT 5: INTERVENE → UPGRADE #5!", subBanner: "REWARD: DIGITAL GAMA THERMAL MONITOR (DAY 05)",
+            estDur: 6.4, scene: "c_s5_break",
+            text: "Slow time, patch the separator, and push oxygen away from propane! Shift five reward: your live Digital GAMA Thermal Monitor — Day five safe!",
+            speech: "Slow time, patch the separator, and push oxygen away from propane! Shift five reward: your live Digital GAMA Thermal Monitor — Day five safe!"
           },
           {
             shiftNum: 6, chap: "Shift 6: 38°C", banner: "SHIFT 6: 38°C HEATWAVE!", subBanner: "FINALE • LIVE GAMA HEAT SPREADING TO LPG",
-            estDur: 5.5, scene: "c_s6_crisis",
-            text: "Shift six finale! On a scorching thirty-eight degree afternoon, live GAMA thermal waves spread from a crushed battery toward gas tanks!",
-            speech: "Shift six finale! On a scorching thirty-eight degree afternoon, live GAMA thermal waves spread from a crushed battery toward gas tanks!"
+            estDur: 5.4, scene: "c_s6_crisis",
+            text: "Shift six finale! In thirty-eight degree dry-season heat, live GAMA thermal waves spread across a packed rack toward gas canisters!",
+            speech: "Shift six finale! In thirty-eight degree dry-season heat, live GAMA thermal waves spread across a packed rack toward gas canisters!"
           },
           {
-            shiftNum: 6, chap: "Shift 6: Victory", banner: "SHIFT 6: SAFE YARD CERTIFIED!", subBanner: "FIREPROOF CONTAINMENT + LICENSED COLLECTION TRUCK",
-            estDur: 5.5, scene: "c_s6_truck",
-            text: "Safely separate waste to stop yard fires! Drop the hotspot into the Fireproof drum as the Licensed Collection Truck arrives.",
-            speech: "Safely separate waste to stop yard fires! Drop the hotspot into the Fireproof drum as the Licensed Collection Truck arrives."
+            shiftNum: 6, chap: "S6 Epilogue", banner: "SHIFT 6: SAFE YARD CERTIFIED!", subBanner: "REWARD: COLLECTION TRUCK + GOLDEN SHELF TROPHIES!",
+            estDur: 6.0, scene: "c_s6_truck",
+            text: "Use every upgrade you earned to stop the fire! The Licensed Collection Truck arrives, certifying the yard and awarding Golden Shelf Trophies!",
+            speech: "Use every upgrade you earned to stop the fire! The Licensed Collection Truck arrives, certifying the yard and awarding Golden Shelf Trophies!"
           },
           {
-            shiftNum: 6, chap: "Complete!", banner: "CAMPAIGN COMPLETE!", subBanner: "ALL 6 SHIFTS CLEARED • ALL 4 MODES UNLOCKED",
-            estDur: 5.4, scene: "c_complete",
-            text: "All six shifts complete! Three golden stars, ten thousand points, and Crisis Mode plus Arcade Chaos Shift unlocked!",
-            speech: "All six shifts complete! Three golden stars, ten thousand points, and Crisis Mode plus Arcade Chaos Shift unlocked!"
+            shiftNum: 6, chap: "All Rewards!", banner: "CAMPAIGN COMPLETE!", subBanner: "5 UPGRADES • GOLDEN TROPHIES • CRISIS, ARCADE & MUTATORS!",
+            estDur: 5.8, scene: "c_complete",
+            text: "All six shifts complete! Three golden stars, five yard upgrades, Golden Shelf Trophies, plus Crisis Mode, Arcade Mode, and Challenge Mutators unlocked!",
+            speech: "All six shifts complete! Three golden stars, five yard upgrades, Golden Shelf Trophies, plus Crisis Mode, Arcade Mode, and Challenge Mutators unlocked!"
           }
         ]
       },
@@ -1018,18 +1018,27 @@
         once("spk", p > 0.45, () => { playNoise(0.55, 0.09, 1600); playTone(130, 0.35, "sawtooth", 0.05, 60); });
       } else if (scene === "c_s1_thermal" || scene === "k_move1" || scene === "a_hotspot") {
         once("ir", p > 0.12, () => { playTone(980, 0.08, "square", 0.045); setTimeout(() => playTone(1240, 0.1, "square", 0.05), 140); });
-        once("hiss", p > 0.65, () => playNoise(0.85, 0.09, 2100));
+        once("hiss", p > 0.55, () => playNoise(0.85, 0.09, 2100));
+        if (scene === "c_s1_thermal") once("up1", p > 0.68, () => { playTone(523, 0.14, "triangle", 0.08); setTimeout(() => playTone(784, 0.24, "triangle", 0.08), 120); });
       } else if (scene === "c_s2_sniffer") {
         once("sn", p > 0.18, () => { playTone(1420, 0.07, "sine", 0.05); setTimeout(() => playTone(1640, 0.08, "sine", 0.05), 180); });
+        once("up2", p > 0.66, () => { playTone(587, 0.14, "triangle", 0.08); setTimeout(() => playTone(880, 0.24, "triangle", 0.08), 120); });
+      } else if (scene === "c_s3_rule") {
+        once("up3", p > 0.62, () => { playTone(659, 0.14, "triangle", 0.08); setTimeout(() => playTone(987, 0.26, "triangle", 0.08), 120); });
       } else if (scene === "c_s3_console") {
         once("clk", p > 0.18, () => playTone(680, 0.06, "triangle", 0.06));
         once("bal", p > 0.65, () => { playTone(523, 0.12, "sine", 0.07); setTimeout(() => playTone(784, 0.12, "sine", 0.07), 100); setTimeout(() => playTone(1046, 0.28, "sine", 0.08), 200); });
       } else if (scene === "c_s4_monsoon") {
         once("rn", p > 0.05, () => playNoise(1.4, 0.045, 1700));
+        once("up4", p > 0.66, () => { playTone(659, 0.14, "triangle", 0.08); setTimeout(() => playTone(1046, 0.26, "triangle", 0.08), 120); });
       } else if (scene === "c_s5_lens") {
         once("zm", p > 0.15, () => playTone(260, 0.45, "sine", 0.06, 880));
       } else if (scene === "c_s5_break") {
-        once("cl", p > 0.48, () => { playNoise(0.45, 0.05, 1900); playTone(760, 0.3, "triangle", 0.07, 520); });
+        once("cl", p > 0.42, () => { playNoise(0.45, 0.05, 1900); playTone(760, 0.3, "triangle", 0.07, 520); });
+        once("up5", p > 0.68, () => { playTone(784, 0.14, "triangle", 0.08); setTimeout(() => playTone(1174, 0.26, "triangle", 0.08), 120); });
+      } else if (scene === "c_s6_truck") {
+        once("trk", p > 0.18, () => { playTone(310, 0.15, "sawtooth", 0.05); setTimeout(() => playTone(390, 0.26, "sawtooth", 0.05), 180); });
+        once("trph", p > 0.62, () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.22, "triangle", 0.08), i * 100)));
       } else if (scene === "c_s6_crisis" || scene === "k_spread") {
         once("al", p > 0.1, () => { playTone(760, 0.16, "sawtooth", 0.045, 580); setTimeout(() => playTone(760, 0.16, "sawtooth", 0.045, 580), 320); });
       } else if (scene === "k_retry" || scene === "a_strike") {
@@ -1126,9 +1135,35 @@
       ctx.restore();
     }
 
-    // Covered Phnom Penh Yard (Cel-Shaded Style)
+    // Animated Shift Upgrade & Reward Toast Banner!
+    function drawUpgradeRewardToast(p, startP, badgeText, titleText, dayText) {
+      if (p < startP) return;
+      const slide = seg(p, startP, startP + 0.14);
+      const y = lerp(70, 96, slide);
+      ctx.save();
+      ctx.globalAlpha = slide;
+      roundRect(812, y, 448, 82, 14, "rgba(6, 78, 59, 0.96)", "#fde047", 3.5);
+      // Star badge
+      roundRect(824, y + 14, 88, 54, 10, "#064e3b", "#34d399", 2);
+      ctx.fillStyle = "#fde047"; ctx.font = "900 10px sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("★ REWARD", 868, y + 35);
+      ctx.fillStyle = "#34d399"; ctx.font = "900 15px Consolas, monospace";
+      ctx.fillText(dayText, 868, y + 57);
+      ctx.textAlign = "left";
+      // Upgrade title
+      ctx.fillStyle = "#fde047"; ctx.font = "900 11px sans-serif";
+      ctx.fillText(badgeText, 924, y + 33);
+      ctx.fillStyle = "#ffffff"; ctx.font = "900 15px sans-serif";
+      ctx.fillText(titleText, 924, y + 58);
+      ctx.restore();
+    }
+
+    // Covered Phnom Penh Yard (Cel-Shaded Style + Live Progressive Yard Upgrades #1–#5 + Trophies!)
     function drawCelShadedYard(t, opts = {}) {
-      const { mood = "bright", tempText = "35°C", showWorker = true, workerWave = false, workerClap = false, showNameplate = false } = opts;
+      const {
+        mood = "bright", tempText = "35°C", showWorker = true, workerWave = false, workerClap = false,
+        showNameplate = false, upgradeLvl = 6
+      } = opts;
 
       const sky = ctx.createLinearGradient(0, 0, 0, 420);
       if (mood === "bright") { sky.addColorStop(0, "#38bdf8"); sky.addColorStop(1, "#bae6fd"); }
@@ -1173,24 +1208,83 @@
       ctx.fillStyle = "#f8fafc"; ctx.font = "800 15px 'Leelawadee UI', sans-serif"; ctx.fillText("ទីលានញែកសំរាម", 270, 146);
       ctx.fillStyle = "#fde047"; ctx.font = "900 14px sans-serif"; ctx.fillText("WASTE SORTING YARD", 244, 171);
 
+      // PERSISTENT WALL BOARD: "DAYS SAFE: 00 -> 05 -> CERTIFIED!"
+      const isCert = upgradeLvl >= 6;
+      roundRect(464, 118, 152, 68, 8, "#0f172a", isCert ? "#34d399" : "#f59e0b", 2.5);
+      ctx.fillStyle = "#94a3b8"; ctx.font = "800 9px sans-serif"; ctx.fillText("DAYS SAFE BOARD", 494, 134);
+      if (isCert) {
+        roundRect(474, 142, 132, 34, 6, "#064e3b", "#34d399", 2);
+        ctx.fillStyle = "#34d399"; ctx.font = "900 12px sans-serif"; ctx.fillText("SAFE CERTIFIED!", 486, 163);
+      } else {
+        roundRect(504, 141, 72, 36, 6, "#06090f", "#475569", 1.5);
+        ctx.fillStyle = upgradeLvl === 0 ? "#fb7185" : "#34d399";
+        ctx.font = "900 24px Consolas, monospace";
+        ctx.fillText(String(upgradeLvl).padStart(2, "0"), 525, 167);
+      }
+
+      // UPGRADE #1: SUN SHADE CANOPY OVERHEAD!
+      if (upgradeLvl >= 1) {
+        ctx.fillStyle = "rgba(14, 165, 233, 0.25)";
+        ctx.beginPath(); ctx.moveTo(215, 92); ctx.lineTo(740, 92); ctx.lineTo(710, 116); ctx.lineTo(240, 116); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.5; ctx.stroke();
+      }
+
+      // UPGRADE #4: WEATHERPROOF ROOFED STORAGE BAY OVER RIGHT RACKS!
+      if (upgradeLvl >= 4) {
+        roundRect(855, 184, 380, 26, 6, "#065f46", "#34d399", 2);
+        ctx.fillStyle = "#d1fae5"; ctx.font = "800 11px sans-serif";
+        ctx.fillText("UPGRADE #4: ROOFED BAY + STEEL FIREBREAKS", 902, 201);
+      }
+
+      // UPGRADE #5: DIGITAL GAMA THERMAL RACK MONITOR!
+      if (upgradeLvl >= 5) {
+        roundRect(632, 118, 172, 68, 8, "#0b1320", "#22d3ee", 2.5);
+        ctx.fillStyle = "#22d3ee"; ctx.font = "800 9px sans-serif"; ctx.fillText("UPGRADE #5: GAMA MONITOR", 648, 134);
+        for (let i = 0; i < 6; i++) {
+          ctx.fillStyle = mood === "heatwave" && i < 2 ? "#fb7185" : "#34d399";
+          ctx.fillRect(646 + i * 24, 144, 16, 30);
+        }
+      }
+
+      // UPGRADE #3: BILINGUAL SAFETY POSTER ON LEFT BEAM!
+      if (upgradeLvl >= 3) {
+        roundRect(142, 210, 92, 66, 6, "#7f1d1d", "#fde047", 2);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 10px sans-serif"; ctx.fillText("NO WATER", 160, 234);
+        ctx.fillStyle = "#fff"; ctx.font = "800 9px sans-serif"; ctx.fillText("ON LI-ION!", 162, 250);
+        ctx.fillStyle = "#fecdd3"; ctx.font = "700 8px sans-serif"; ctx.fillText("USE DRY SAND", 156, 265);
+      }
+
       // Warning Triangle
       ctx.beginPath(); ctx.moveTo(116, 178); ctx.lineTo(146, 126); ctx.lineTo(176, 178); ctx.closePath();
       ctx.fillStyle = "#fef08a"; ctx.fill(); ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 5; ctx.stroke();
       ctx.fillStyle = "#111"; ctx.font = "900 24px sans-serif"; ctx.fillText("!", 141, 170);
 
-      // 3 Color-Coded Bins on Right (Khmer + English)
+      // 3 Color-Coded Bins on Right (Start dull grey before Upgrade #1, become crisp Khmer+EN after Shift 1!)
       [
-        { x: 878, y: 392, col: "#16a34a", kh: "ធម្មតា", en: "NORMAL" },
-        { x: 985, y: 392, col: "#2563eb", kh: "កែច្នៃឡើងវិញ", en: "RECYCLABLES" },
-        { x: 1096, y: 392, col: "#dc2626", kh: "សំរាមគ្រោះថ្នាក់", en: "HAZARDOUS" }
+        { x: 878, y: 392, col: upgradeLvl >= 1 ? "#16a34a" : "#475569", kh: "ធម្មតា", en: "NORMAL" },
+        { x: 985, y: 392, col: upgradeLvl >= 1 ? "#2563eb" : "#475569", kh: "កែច្នៃឡើងវិញ", en: "RECYCLABLES" },
+        { x: 1096, y: 392, col: upgradeLvl >= 1 ? "#dc2626" : "#475569", kh: "សំរាមគ្រោះថ្នាក់", en: "HAZARDOUS" }
       ].forEach(b => {
         roundRect(b.x, b.y, 98, 124, 8, b.col, "#0f172a", 3);
         roundRect(b.x - 4, b.y - 12, 106, 16, 4, "#1e293b", "#0f172a", 2.5);
-        ctx.fillStyle = "#fff"; ctx.textAlign = "center";
-        ctx.font = "700 11px 'Leelawadee UI', sans-serif"; ctx.fillText(b.kh, b.x + 49, b.y + 46);
-        ctx.font = "900 11px sans-serif"; ctx.fillText(b.en, b.x + 49, b.y + 66);
+        ctx.fillStyle = upgradeLvl >= 1 ? "#fff" : "#94a3b8"; ctx.textAlign = "center";
+        ctx.font = "700 11px 'Leelawadee UI', sans-serif"; ctx.fillText(upgradeLvl >= 1 ? b.kh : "???", b.x + 49, b.y + 46);
+        ctx.font = "900 11px sans-serif"; ctx.fillText(upgradeLvl >= 1 ? b.en : "UNLABELED", b.x + 49, b.y + 66);
         ctx.textAlign = "left";
       });
+
+      // UPGRADE #2: ACID-PROOF PLASTIC TRAY + SHADED GAS RACK BADGE!
+      if (upgradeLvl >= 2) {
+        roundRect(1086, 336, 128, 36, 6, "#312e81", "#a78bfa", 2);
+        ctx.fillStyle = "#e0e7ff"; ctx.font = "800 10px sans-serif"; ctx.fillText("ACID TRAY + GAS RACK", 1094, 358);
+      }
+
+      // UPGRADE #6 (FINALE): GOLDEN SHELF TROPHIES BESIDE BONG SOPHEA!
+      if (upgradeLvl >= 6) {
+        roundRect(872, 224, 152, 46, 8, "rgba(120, 53, 15, 0.94)", "#fde047", 2.5);
+        ctx.fillStyle = "#fde047"; ctx.font = "900 11px sans-serif"; ctx.fillText("🏆 GOLDEN TROPHIES", 886, 244);
+        ctx.fillStyle = "#fef08a"; ctx.font = "800 10px sans-serif"; ctx.fillText("Golden Tongs • Truck", 890, 260);
+      }
 
       if (showWorker) {
         drawYardWorker(1035, 408, t, workerWave, workerClap);
@@ -1395,18 +1489,18 @@
     function drawScene(beat, p, t) {
       const sc = beat.scene;
 
-      // ---------- VIDEO 1: MAIN CAMPAIGN (SHIFTS 1–6) ----------
+      // ---------- VIDEO 1: MAIN CAMPAIGN (SHIFTS 1–6 WITH LIVE REWARDS & UPGRADES!) ----------
       if (sc === "c_intro") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "34°C", workerWave: true, showNameplate: true });
+        drawCelShadedYard(t, { mood: "bright", tempText: "34°C", workerWave: true, showNameplate: true, upgradeLvl: 0 });
         drawReactorChamber(610, 395, p, t, true, 0);
         drawLeadAcid(405, 465);
         drawLPG(805, 452, false);
-        drawCallout(105, 248, 495, 340, "SAFETY-GLASS CHAMBER", "Test hazardous waste safely in VR", "#22d3ee");
+        drawCallout(105, 248, 495, 340, "UNSHADED YARD (DAY 00)", "Clear Shifts to upgrade the whole yard!", "#fde047");
         drawCallout(90, 492, 260, 560, "YOUR VR HANDS", "Grab, scan, turn dials & sort", "#34d399");
         drawVRHand(290, 575 + Math.sin(t * 3) * 7, -1, 0.2, false);
         drawVRHand(920, 570 + Math.cos(t * 3) * 7, 1, -0.2, false);
       } else if (sc === "c_s1_chamber") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", workerWave: true });
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", workerWave: true, upgradeLvl: 0 });
         const pull = seg(p, 0.18, 0.58);
         drawReactorChamber(610, 395, p, t, p > 0.32, pull);
         drawLeadAcid(405, 465);
@@ -1416,13 +1510,13 @@
         drawVRHand(lerp(875, 770, pull), lerp(495, 410, pull), 1, -0.35, false);
         drawVRHand(280, 575, -1, 0.25, false);
       } else if (sc === "c_s1_thermal") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        const up1 = p >= 0.62 ? 1 : 0;
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", workerClap: up1 === 1, upgradeLvl: up1 });
         drawLPG(420, 455, true);
         drawThermalCamera(245, 480, 420, 450);
-        drawFireproofDrum(755, 462, seg(p, 0.55, 1.0), t);
-        const dropP = seg(p, 0.22, 0.65);
+        drawFireproofDrum(755, 462, seg(p, 0.45, 0.95), t);
+        const dropP = seg(p, 0.15, 0.56);
         drawCallout(100, 228, 420, 395, "① IR THERMAL CAMERA", "Reveals 74°C hidden hot waste!", "#fde047");
-        drawCallout(740, 185, 755, 405, "② DROP IN FIREPROOF DRUM", "Safely smothers sparking battery", "#34d399");
         if (dropP < 0.98) {
           const bx = lerp(540, 755, dropP), by = lerp(330, 405, dropP) - Math.sin(dropP * Math.PI) * 55;
           drawBattery(bx, by, 1);
@@ -1434,8 +1528,10 @@
           drawVRHand(925, 550, 1, -0.3, true);
         }
         drawVRHand(245, 575, -1, 0.1, true);
+        drawUpgradeRewardToast(p, 0.62, "SHIFT 1 UPGRADE UNLOCKED!", "Sun Shade Canopy + 3 Color Bins", "DAY 01");
       } else if (sc === "c_s2_sniffer") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "36°C" });
+        const up2 = p >= 0.62 ? 2 : 1;
+        drawCelShadedYard(t, { mood: "bright", tempText: "36°C", workerClap: up2 === 2, upgradeLvl: up2 });
         drawLeadAcid(445, 470);
         drawLPG(655, 460, true);
         for (let i = 0; i < 6; i++) {
@@ -1446,14 +1542,16 @@
           ctx.beginPath(); ctx.arc(655, 440, r, 0, Math.PI * 2); ctx.stroke();
         }
         drawCallout(115, 228, 445, 420, "LEAD-ACID ON STEEL", "Fizzes & releases H₂ bubbles!", "#a78bfa");
-        drawCallout(575, 195, 655, 405, "ACOUSTIC SNIFFER WAND", "Beeps faster near hissing LPG!", "#22d3ee");
+        drawCallout(505, 215, 655, 405, "ACOUSTIC SNIFFER", "Beeps near hissing LPG!", "#22d3ee");
         ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 7;
         ctx.beginPath(); ctx.moveTo(310, 540); ctx.lineTo(540 + Math.sin(t * 5) * 28, 440); ctx.stroke();
         ctx.fillStyle = "#22d3ee"; ctx.beginPath(); ctx.arc(540 + Math.sin(t * 5) * 28, 440, 11, 0, Math.PI * 2); ctx.fill();
         drawVRHand(295, 565, -1, 0.35, false);
         drawVRHand(955, 565, 1, -0.25, false);
+        drawUpgradeRewardToast(p, 0.62, "SHIFT 2 UPGRADE UNLOCKED!", "Acid-Proof Trays + Shaded Gas Rack", "DAY 02");
       } else if (sc === "c_s3_console" || sc === "c_s3_rule") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        const up3 = sc === "c_s3_rule" && p >= 0.58 ? 3 : 2;
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", upgradeLvl: up3 });
         drawFocusDim(0.38);
         const bal = sc === "c_s3_rule" ? 1 : seg(p, 0.25, 0.72);
         roundRect(235, 360, 810, 215, 16, "#162131", "#38bdf8", 3.5);
@@ -1474,49 +1572,52 @@
           ctx.restore();
         });
         // Balance Meter Screen
-        roundRect(755, 152, 260, 178, 12, "rgba(6, 78, 59, 0.94)", "#34d399", 3.5);
-        ctx.fillStyle = "#a7f3d0"; ctx.font = "900 15px sans-serif"; ctx.fillText(`BALANCE METER: ${Math.round(bal * 100)}%`, 784, 184);
+        roundRect(755, 190, 260, 152, 12, "rgba(6, 78, 59, 0.94)", "#34d399", 3.5);
+        ctx.fillStyle = "#a7f3d0"; ctx.font = "900 15px sans-serif"; ctx.fillText(`BALANCE METER: ${Math.round(bal * 100)}%`, 784, 218);
         for (let i = 0; i < 8; i++) {
-          const h = (26 + Math.sin(i * 0.8) * 32) * bal + 14;
+          const h = (22 + Math.sin(i * 0.8) * 26) * bal + 12;
           ctx.fillStyle = bal > 0.85 ? "#34d399" : "#fbbf24";
-          ctx.fillRect(784 + i * 26, 306 - h, 17, h);
+          ctx.fillRect(784 + i * 26, 322 - h, 17, h);
         }
         if (sc === "c_s3_console") {
           drawCallout(235, 195, 435, 476, "① TURN GOLDEN DIALS", "Adjust coefficients until balanced", "#fde047");
         } else {
-          roundRect(235, 175, 490, 122, 14, "rgba(127, 29, 29, 0.96)", "#fb7185", 3.5);
-          ctx.fillStyle = "#fde047"; ctx.font = "900 20px sans-serif"; ctx.fillText("⚠ SAFETY RULE UNLOCKED!", 278, 218);
-          ctx.fillStyle = "#fff"; ctx.font = "900 18px sans-serif"; ctx.fillText("NEVER THROW WATER ON LI-ION FUMES!", 278, 254);
-          ctx.fillStyle = "#fecdd3"; ctx.font = "700 13px sans-serif"; ctx.fillText("Water + PF₅ creates toxic HF gas — use Dry Sand!", 278, 280);
+          roundRect(235, 195, 490, 118, 14, "rgba(127, 29, 29, 0.96)", "#fb7185", 3.5);
+          ctx.fillStyle = "#fde047"; ctx.font = "900 19px sans-serif"; ctx.fillText("⚠ SAFETY RULE UNLOCKED!", 278, 234);
+          ctx.fillStyle = "#fff"; ctx.font = "900 17px sans-serif"; ctx.fillText("NEVER THROW WATER ON LI-ION FUMES!", 278, 266);
+          ctx.fillStyle = "#fecdd3"; ctx.font = "700 13px sans-serif"; ctx.fillText("Water + PF₅ creates toxic HF gas — use Dry Sand!", 278, 292);
+          drawUpgradeRewardToast(p, 0.58, "SHIFT 3 UPGRADE UNLOCKED!", "Permanent FIREPROOF Drum + Posters", "DAY 03");
         }
         drawVRHand(395, 560 - Math.sin(t * 6) * 6, -1, 0.15, false);
         drawVRHand(875, 560 + Math.sin(t * 6) * 6, 1, -0.15, false);
       } else if (sc === "c_s4_monsoon") {
-        drawCelShadedYard(t, { mood: "rain", tempText: "27°C" });
+        const up4 = p >= 0.62 ? 4 : 3;
+        drawCelShadedYard(t, { mood: "rain", tempText: "27°C", workerClap: up4 === 4, upgradeLvl: up4 });
         ctx.fillStyle = "rgba(56, 189, 248, 0.45)";
         ctx.beginPath(); ctx.ellipse(420, 520, 125, 28, 0, 0, Math.PI * 2); ctx.fill();
         drawFireproofDrum(775, 462, 0.35, t);
-        const mv = seg(p, 0.18, 0.78);
+        const mv = seg(p, 0.14, 0.62);
         drawCallout(115, 225, 420, 495, "RAINWATER PUDDLE!", "Shift 3 Rule: Keep Li-Ion DRY!", "#38bdf8");
-        drawCallout(745, 195, 775, 405, "DRY FIREPROOF DRUM", "Safe moisture-free isolation", "#34d399");
         if (mv < 0.98) drawBattery(lerp(420, 775, mv), lerp(495, 405, mv) - Math.sin(mv * Math.PI) * 115, 1 - mv);
         drawVRHand(lerp(540, 885, mv), lerp(550, 495, mv), 1, -0.35, true);
+        drawUpgradeRewardToast(p, 0.62, "SHIFT 4 UPGRADE UNLOCKED!", "Roofed Storage Bay + Steel Firebreaks", "DAY 04");
       } else if (sc === "c_s5_lens" || sc === "c_s5_break") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "35°C" });
+        const up5 = sc === "c_s5_break" && p >= 0.62 ? 5 : 4;
+        drawCelShadedYard(t, { mood: "bright", tempText: "35°C", upgradeLvl: up5 });
         drawFocusDim(0.45);
-        const broken = sc === "c_s5_break" && p > 0.42;
+        const broken = sc === "c_s5_break" && p > 0.38;
         const slow = sc === "c_s5_break" ? 0.18 : 1.0;
-        const cx = 640, cy = 342, R = 200;
+        const cx = 640, cy = 355, R = 192;
         ctx.strokeStyle = "#334155"; ctx.lineWidth = 24; ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(cx - 135, cy + 145); ctx.lineTo(cx - 250, cy + 250); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - 135, cy + 140); ctx.lineTo(cx - 245, cy + 245); ctx.stroke();
         ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
         const lg = ctx.createRadialGradient(cx, cy, 20, cx, cy, R);
         lg.addColorStop(0, broken ? "rgba(6,78,59,0.96)" : "rgba(30,58,138,0.95)");
         lg.addColorStop(1, "rgba(10,18,32,0.98)");
         ctx.fillStyle = lg; ctx.fill(); ctx.strokeStyle = broken ? "#34d399" : "#38bdf8"; ctx.lineWidth = 10; ctx.stroke(); ctx.clip();
         if (sc === "c_s5_break") {
-          const pp = seg(p, 0.18, 0.52);
-          roundRect(cx - 10, cy - 115, 20, 230 * pp, 6, "#34d399", "#a7f3d0", 2);
+          const pp = seg(p, 0.14, 0.45);
+          roundRect(cx - 10, cy - 110, 20, 220 * pp, 6, "#34d399", "#a7f3d0", 2);
         }
         GAMA_IONS.forEach(ion => {
           const st = t * slow;
@@ -1534,12 +1635,13 @@
           drawCallout(88, 225, 470, 315, "GAMA LIVE PARTICLES", "Racing ions show thermal runaway!", "#22d3ee");
           drawCallout(905, 255, 790, 325, "COLLIDING IONS", "Red Li⁺ • Blue O₂ • Green PF₅", "#fde047");
         } else {
-          drawCallout(75, 215, 635, 285, "① SEPARATOR PATCH", "Stops internal short circuit!", "#34d399");
-          drawCallout(890, 245, 795, 345, "② O₂ BLANKET FIELD", "Breaks Fire Triangle — cooled!", "#38bdf8");
+          drawCallout(75, 215, 635, 295, "① SEPARATOR PATCH", "Stops internal short circuit!", "#34d399");
+          drawCallout(890, 265, 795, 355, "② O₂ BLANKET FIELD", "Breaks Fire Triangle — cooled!", "#38bdf8");
+          drawUpgradeRewardToast(p, 0.62, "SHIFT 5 UPGRADE UNLOCKED!", "Digital GAMA Thermal Monitor", "DAY 05");
         }
         drawVRHand(395, 585, -1, 0.45, false);
       } else if (sc === "c_s6_crisis") {
-        drawCelShadedYard(t, { mood: "heatwave", tempText: "38°C", workerWave: true });
+        drawCelShadedYard(t, { mood: "heatwave", tempText: "38°C", workerWave: true, upgradeLvl: 5 });
         drawFocusDim(0.28);
         roundRect(380, 250, 460, 220, 14, "rgba(15,23,36,0.95)", "#fb7185", 4);
         for (let i = 0; i < 3; i++) {
@@ -1549,12 +1651,12 @@
         }
         drawBattery(485, 365, 1); drawBattery(595, 365, 0.7); drawLPG(715, 370, true); drawLPG(785, 370, true);
         drawCallout(85, 220, 480, 340, "RUNAWAY BATTERY", "GAMA heat spreading outward!", "#fb7185");
-        drawCallout(885, 220, 755, 330, "DANGER: LPG TANKS!", "Must separate before flashpoint!", "#fde047");
+        drawCallout(885, 220, 755, 330, "DANGER: LPG TANKS!", "Use your Sand Drum & Firebreaks!", "#fde047");
         drawVRHand(280, 575, -1, 0.2, true); drawVRHand(960, 575, 1, -0.2, true);
       } else if (sc === "c_s6_truck") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true });
+        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true, upgradeLvl: 6 });
         drawFireproofDrum(485, 462, 0.85, t);
-        const tx = lerp(1320, 755, seg(p, 0.12, 0.72));
+        const tx = lerp(1320, 755, seg(p, 0.1, 0.65));
         roundRect(tx, 325, 295, 175, 14, "#065f46", "#0f172a", 4);
         roundRect(tx - 92, 380, 96, 120, 12, "#ecfdf5", "#0f172a", 3.5);
         roundRect(tx - 78, 396, 54, 42, 6, "#38bdf8", "#0f172a", 2);
@@ -1564,11 +1666,11 @@
         ctx.fillStyle = "#fde047"; ctx.font = "900 19px sans-serif"; ctx.fillText("LICENSED E-WASTE", tx + 44, 400);
         ctx.fillStyle = "#d1fae5"; ctx.fillText("COLLECTION TRUCK", tx + 44, 428);
         drawCallout(115, 235, 485, 405, "HOTSPOT EXTINGUISHED", "Fireproof drum stopped the fire!", "#34d399");
-        drawCallout(690, 185, Math.min(tx + 100, 950), 330, "SYSTEMIC SOLUTION!", "Safe collection removes yard risk", "#fde047");
+        drawUpgradeRewardToast(p, 0.52, "SHIFT 6 GRAND REWARD!", "Collection Truck + Golden Trophies!", "SAFE!");
       } else if (sc === "c_complete") {
-        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true });
+        drawCelShadedYard(t, { mood: "bright", tempText: "30°C", workerClap: true, upgradeLvl: 6 });
         drawFireproofDrum(640, 480, 0.35, t);
-        drawShiftCompleteHUD(p, "CAMPAIGN COMPLETE!", "10,000", "+500", ["SHIFTS 1–2: SEE IT", "SHIFTS 3–4: WRITE IT", "SHIFTS 5–6: ZOOM IN"]);
+        drawShiftCompleteHUD(p, "CAMPAIGN COMPLETE!", "10,000", "5 UPGRADES + TROPHIES", ["5 YARD UPGRADES", "GOLDEN TROPHIES", "CRISIS + ARCADE"]);
 
       // ---------- VIDEO 2: CRISIS MODE ----------
       } else if (sc === "k_layouts") {
